@@ -31,7 +31,7 @@ const byAuthor = [...new Set(credits.map((c) => c.author))].sort((a, b) => a.loc
 </Base>
 
 <style>
-  .cr { display: grid; gap: 14px; justify-items: start; padding-top: 34px; }
+  .cr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; padding-top: 34px; }
   .cr__intro { max-width: 70ch; margin-bottom: 10px; }
   .cr :global(.win) { width: 100%; }
   :global(.cr__body) { padding: 0; }
