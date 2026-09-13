@@ -15,4 +15,4 @@ Projeto **conceitual**: nada bloqueia a apresentação como portfólio. A lista 
 - [ ] Newsletter ligada a um serviço (Klaviyo, Mailchimp, Resend)
 
 ## Opcional
-- [ ] Domínio e deploy (usuário escolheu só local por enquanto)
+- [ ] Domínio próprio (hoje só o endereço *.vercel.app)

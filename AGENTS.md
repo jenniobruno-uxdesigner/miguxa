@@ -18,7 +18,7 @@ Site criado com a skill **site-studio**. Antes de qualquer alteração, leia:
 - Astro 7 + TypeScript + Tailwind v4 + ilhas Preact + nanostores (`@nanostores/persistent` para carrinho, cupom e preferências)
 - `ClientRouter` com `transition:persist` mantém barra de tarefas, carrinho, Winamp e MSN entre páginas
 - Rodar: `npm run dev` · Build: `npm run build` · Tipos: `npx astro check`
-- Publicação: **só local** (decisão do usuário em 2026-09-13)
+- Publicação: repositório privado no GitHub + Vercel (pedido do usuário em 2026-09-13; antes era só local). Push em `main` publica.
 
 ## Onde fica o quê
 - Catálogo: `src/data/products.ts` · Lookbook: `src/data/looks.ts` · Créditos: `src/data/credits.ts`

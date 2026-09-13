@@ -45,8 +45,8 @@ assets:
   ia_generativa_permitida: false
 tecnico:
   stack: Astro + TypeScript + Tailwind v4 + ilhas Preact + nanostores
-  hospedagem: local                # [E] usuário escolheu "só local"
-  repositorio: git local, sem remote
+  hospedagem: Vercel               # [E] inicialmente só local; depois o usuário pediu GitHub privado + Vercel
+  repositorio: GitHub privado
   integracoes: [ViaCEP para autocompletar endereço no checkout]
   restricoes: [sem backend: pagamento, contato e newsletter são simulados e dizem isso]
 requisitos:
@@ -62,4 +62,4 @@ hipoteses:
 - Linguagem: pt-BR com gírias da internet 2000
 - Escopo: multi-página com loja funcional (filtros, carrinho, checkout)
 - Extras: desktop Windows XP/MSN, provador "monte seu look", player de música + tela de loading
-- Publicação: só local
+- Publicação: só local no build inicial; depois GitHub privado + Vercel
