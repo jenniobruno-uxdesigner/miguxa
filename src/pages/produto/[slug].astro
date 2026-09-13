@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+import Sticker from '../../components/Sticker.astro';
+import Pixel from '../../components/Pixel.astro';
+import Bubble from '../../components/Bubble.astro';
+import ProductBuy from '../../islands/ProductBuy';
+import ProductRow from '../../islands/ProductRow';
+import { products, categories, vibes, type Product } from '../../data/products';
+import { liteCatalog } from '../../lib/catalog';
+import { brl, installments, pix } from '../../lib/format';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product: p } = Astro.props as { product: Product };
+const catalog = await liteCatalog();
+const lite = catalog.find((x) => x.slug === p.slug)!;
+const pairs = p.pairs.map((s) => catalog.find((x) => x.slug === s)).filter(Boolean) as typeof catalog;
+const cat = categories.find((c) => c.id === p.category)!;
+const pVibes = p.vibes.map((v) => vibes.find((x) => x.id === v)!);
+
+const kindOf = p.sizes[0] === 'único' ? 'unico' : /^\d+$/.test(p.sizes[0]) ? (p.category === 'calcados' ? 'pes' : 'jeans') : 'roupa';
+const MEASURES: Record<string, { cols: string[]; rows: Record<string, string[]> }> = {
+  roupa: { cols: ['busto', 'cintura', 'quadril'], rows: { PP: ['78–82', '60–64', '86–90'], P: ['83–87', '65–69', '91–95'], M: ['88–92', '70–74', '96–100'], G: ['93–98', '75–80', '101–106'], GG: ['99–105', '81–87', '107–113'] } },
+  jeans: { cols: ['cintura', 'quadril', 'gancho'], rows: { '34': ['64', '88', '20'], '36': ['68', '92', '20'], '38': ['72', '96', '21'], '40': ['76', '100', '21'], '42': ['80', '104', '22'], '44': ['84', '108', '22'] } },
+  pes: { cols: ['palmilha'], rows: { '34': ['22,5'], '35': ['23,2'], '36': ['23,9'], '37': ['24,6'], '38': ['25,3'], '39': ['26,0'] } },
+};
+const table = MEASURES[kindOf];
+---
+<Base title={p.name} description={`${p.name}: ${p.blurb}`}>
+  <nav class="wrap crumbs" aria-label="caminho">
+    <Pixel name="monitor" size={16} />
+    <ol>
+      <li><a href="/">C:</a></li>
+      <li><a href="/loja">Loja</a></li>
+      <li><a href={`/loja?categoria=${cat.id}`}>{cat.label}</a></li>
+      <li aria-current="page">{p.slug}.jpg</li>
+    </ol>
+  </nav>
+
+  <article class="wrap pdp">
+    <div class="pdp__media">
+      <Sticker name={p.kind === 'original' ? 'star' : 'butterfly'} class="pdp__st1 float" style="--r:10deg" />
+      <Window title={`Visualizador de imagens · ${p.slug}.jpg`} icon="camera" tone="baby" hard bodyClass="pdp__viewer">
+        <div class="pdp__imgwrap">
+          <Image src={p.img} alt={p.alt} widths={[480, 760, 1000]} sizes="(max-width: 900px) 92vw, 560px" loading="eager" fetchpriority="high" class="pdp__img" style={`object-position:${p.imgPos ?? '50% 50%'}`} />
+          <span class="pdp__badges">
+            {p.kind === 'original' ? <span class="badge badge--orig">original 200X</span> : <span class="badge badge--relei">releitura</span>}
+            {p.isNew && <span class="badge badge--new">novo drop</span>}
+            {p.stock <= 3 && <span class="badge badge--last">{p.stock === 1 ? 'só 1 peça' : `últimas ${p.stock}`}</span>}
+          </span>
+        </div>
+        <p class="pdp__caption"><Pixel name="camera" size={14} /> {p.alt}</p>
+      </Window>
+      <Sticker name="sparkle" class="pdp__st2 twinkle" />
+    </div>
+
+    <div class="pdp__info">
+      <Window title={`Propriedades de ${p.name}`} icon="star" tone="pink" hard as="section" bodyClass="pdp__props">
+        <p class="pdp__vibes">
+          {pVibes.map((v) => <a href={`/loja?tribo=${v.id}`} class="chip"><i style={`background:${v.color}`} aria-hidden="true"></i>{v.label}</a>)}
+        </p>
+        <h1 class="pdp__name"><span class="bubble t-h3" data-text={p.name}>{p.name}</span></h1>
+        <p class="pdp__blurb">{p.blurb}</p>
+        <div class="pdp__price">
+          <p class="price">{p.compareAt && <s>{brl(p.compareAt)}</s>}<span>{brl(p.price)}</span></p>
+          <p class="pdp__pay">{installments(p.price)} · <b>{brl(pix(p.price))}</b> no Pix</p>
+        </div>
+        <ProductBuy client:load p={lite} />
+      </Window>
+
+      <div class="tabs win" data-tabs>
+        <div role="tablist" aria-label="informações da peça" class="tabs__list">
+          <button role="tab" id="tab-det" aria-controls="panel-det" aria-selected="true" tabindex="0">detalhes</button>
+          <button role="tab" id="tab-med" aria-controls="panel-med" aria-selected="false" tabindex="-1">medidas</button>
+          <button role="tab" id="tab-tro" aria-controls="panel-tro" aria-selected="false" tabindex="-1">trocas</button>
+        </div>
+        <div role="tabpanel" id="panel-det" aria-labelledby="tab-det" class="tabs__panel">
+          <ul class="pdp__details">
+            {p.details.map((d) => <li>{d}</li>)}
+            <li>cor: {p.color}</li>
+          </ul>
+          {p.kind === 'original'
+            ? <p class="pdp__note"><b>peça original:</b> garimpada, higienizada e revisada. Pode ter sinais leves de uso que fazem parte da história dela.</p>
+            : <p class="pdp__note"><b>releitura:</b> modelagem inspirada no arquivo dos anos 2000, feita hoje em pequena tiragem.</p>}
+        </div>
+        <div role="tabpanel" id="panel-med" aria-labelledby="tab-med" class="tabs__panel" hidden>
+          <span id="medidas"></span>
+          {table ? (
+            <div class="scroll-x">
+              <table class="measure">
+                <caption>medidas do corpo em cm</caption>
+                <thead><tr><th scope="col">tam.</th>{table.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                <tbody>
+                  {p.sizes.map((s) => table.rows[s] && <tr><th scope="row">{s}</th>{table.rows[s].map((v) => <td>{v}</td>)}</tr>)}
+                </tbody>
+              </table>
+            </div>
+          ) : <p>Tamanho único, serve em todo mundo. Sem drama.</p>}
+          {kindOf === 'jeans' && <p class="pdp__note">cintura baixa: o cós fica uns 5 cm abaixo do umbigo. Se estiver entre dois tamanhos, vai no maior.</p>}
+          <a class="link" href="/sobre#tamanhos">guia completo de tamanhos →</a>
+        </div>
+        <div role="tabpanel" id="panel-tro" aria-labelledby="tab-tro" class="tabs__panel" hidden>
+          <p>Primeira troca grátis em até 30 dias, com a etiqueta. Peça original também troca, mas como é única, a troca vira crédito na loja.</p>
+          <a class="link" href="/sobre#faq">todas as perguntas frequentes →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {pairs.length > 0 && (
+    <section class="wrap pdp__pairs" aria-labelledby="pairs-title">
+      <div class="pdp__pairs-head">
+        <Bubble id="pairs-title" text="combina com" tone="lilac" size="h2" />
+        <a href="/provador" class="link">ou monta o look no provador →</a>
+      </div>
+      <ProductRow client:visible items={pairs} label="peças que combinam" cta={{ href: '/provador', title: 'monta o look inteiro', text: 'veste a boneca com essa e outras peças e vê quanto dá o conjunto' }} />
+    </section>
+  )}
+</Base>
+
+<script>
+  function initTabs() {
+    document.querySelectorAll<HTMLElement>('[data-tabs]:not([data-bound])').forEach((root) => {
+      root.dataset.bound = '';
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const select = (t: HTMLButtonElement) => {
+        tabs.forEach((x) => {
+          const on = x === t;
+          x.setAttribute('aria-selected', String(on));
+          x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t));
+        t.addEventListener('keydown', (e) => {
+          const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!k) return;
+          const n = tabs[(i + k + tabs.length) % tabs.length];
+          n.focus();
+          select(n);
+        });
+      });
+      document.querySelectorAll<HTMLAnchorElement>('a[href="#medidas"]').forEach((a) =>
+        a.addEventListener('click', (e) => { e.preventDefault(); const t = tabs[1]; select(t); t.focus(); root.scrollIntoView({ behavior: 'smooth', block: 'center' }); }),
+      );
+    });
+  }
+  document.addEventListener('astro:page-load', initTabs);
+</script>
+
+<style>
+  .crumbs { display: flex; align-items: center; gap: 8px; padding-block: 22px 6px; font: 13px var(--font-system); }
+  .crumbs ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 4px 10px; background: #fff; border: 1.5px solid var(--color-line); border-radius: 4px; box-shadow: inset 1px 1px 0 rgb(43 22 56 / .08); }
+  .crumbs li + li::before { content: '\\'; margin-inline: 3px; color: var(--color-ink-soft); }
+  .crumbs a { text-decoration: none; color: var(--color-lilac-deep); font-weight: 700; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--color-ink-soft); }
+
+  .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 14px; }
+  .pdp__media { position: relative; position: sticky; top: 16px; }
+  :global(.pdp__viewer) { padding: 8px; background: #fff; }
+  .pdp__imgwrap { position: relative; border: 1.5px solid var(--color-ink); background: var(--color-pink-pale); }
+  .pdp__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .pdp__badges { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .pdp__badges .badge { font-size: 12px; padding: 2px 10px; }
+  .pdp__caption { display: flex; gap: 8px; align-items: flex-start; padding: 8px 4px 2px; font: 12px var(--font-system); color: var(--color-ink-soft); }
+  .pdp__st1 { width: 76px; right: -26px; top: -30px; }
+  .pdp__st2 { width: 38px; left: -18px; bottom: 60px; }
+
+  .pdp__info { display: grid; gap: 20px; }
+  :global(.pdp__props) { padding: 18px 20px 22px; display: grid; gap: 14px; }
+  .pdp__vibes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pdp__vibes .chip { min-height: 28px; font-size: 12px; text-decoration: none; }
+  .pdp__vibes i { width: 9px; height: 9px; border-radius: 50%; border: 1.2px solid var(--color-ink); }
+  .pdp__name { margin: 0; }
+  .pdp__name .bubble { white-space: normal; }
+  .pdp__blurb { font-size: 15px; }
+  .pdp__price { display: grid; gap: 2px; padding: 10px 0; border-block: 1px dashed var(--color-grid); }
+  .pdp__price .price { font-size: 26px; }
+  .pdp__pay { font-size: 13px; color: var(--color-ink-soft); }
+
+  .tabs { overflow: hidden; }
+  .tabs__list { display: flex; gap: 2px; padding: 8px 10px 0; background: linear-gradient(180deg, #f6f1ff, #ece4f5); border-bottom: 1.5px solid var(--color-line); border-radius: 8px 8px 0 0; }
+  .tabs__list button { padding: 6px 14px; border: 1.5px solid var(--color-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: #ece4f5; font: 700 12.5px var(--font-system); color: var(--color-ink-soft); margin-bottom: -1.5px; }
+  .tabs__list button[aria-selected="true"] { background: #fff; color: var(--color-ink); box-shadow: inset 0 3px 0 var(--color-pink); }
+  .tabs__panel { padding: 16px 18px 18px; display: grid; gap: 10px; font-size: 14px; }
+  .pdp__details { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .pdp__details li::marker { content: '✦  '; color: var(--color-pink-hot); }
+  .pdp__note { font-size: 13px; background: var(--color-butter); border: 1px solid #e6d47a; padding: 8px 10px; border-radius: 4px; }
+  .measure { border-collapse: collapse; font-size: 13.5px; min-width: 320px; }
+  .measure caption { text-align: left; font: 12px var(--font-system); color: var(--color-ink-soft); padding-bottom: 6px; }
+  .measure th, .measure td { border: 1px solid var(--color-grid); padding: 6px 12px; text-align: left; }
+  .measure thead th { background: var(--color-lilac-pale); font-family: var(--font-system); }
+
+  .pdp__pairs { margin-top: 80px; }
+  .pdp__pairs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 22px; }
+
+  @media (max-width: 900px) {
+    .pdp { grid-template-columns: 1fr; }
+    .pdp__media { position: relative; top: 0; }
+    .pdp__st1 { width: 56px; right: -6px; }
+  }
+</style>

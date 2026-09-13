@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import Catalog from '../islands/Catalog';
+import { liteCatalog } from '../lib/catalog';
+
+const products = await liteCatalog();
+const originals = products.filter((p) => p.kind === 'original').length;
+---
+<Base title="loja" description="Todas as peças da Miguxa: baby looks, saint-tropez, conjuntos de plush, crochê, óculos, bolsas e calçados anos 2000. Filtre por tribo, tamanho e preço.">
+  <section class="wrap shop-head">
+    <div class="shop-head__copy">
+      <p class="kicker">✦ {products.length} peças · {originals} originais de época</p>
+      <Bubble as="h1" size="hero" text="a loja toda" />
+      <p class="shop-head__sub">Explora como se fosse o Windows Explorer: filtra por tribo, tamanho e preço, ou muda pra <b>detalhes</b> e vê tudo em lista.</p>
+    </div>
+    <Sticker name="star" class="shop-head__star float" style="--r:-10deg" />
+    <Sticker name="heart" class="shop-head__heart" />
+  </section>
+  <div class="wrap">
+    <Catalog client:load products={products} />
+  </div>
+</Base>
+
+<style>
+  .shop-head { position: relative; padding-block: 34px 26px; }
+  .shop-head__copy { display: grid; gap: 12px; justify-items: start; }
+  .shop-head__sub { max-width: 60ch; }
+  .shop-head__star { width: 84px; right: 12%; top: 26px; }
+  .shop-head__heart { width: 58px; right: 5%; top: 96px; rotate: 18deg; }
+  @media (max-width: 640px) { .shop-head__star { width: 54px; right: 2%; top: 10px; } .shop-head__heart { display: none; } }
+</style>

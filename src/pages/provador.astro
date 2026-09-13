@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import DressUp from '../islands/DressUp';
+import { liteCatalog } from '../lib/catalog';
+
+const catalog = await liteCatalog();
+---
+<Base title="provador" description="Provador da Miguxa: vista a boneca com peças reais da loja, veja o total do look e leve tudo pro carrinho.">
+  <section class="wrap fit-head">
+    <div>
+      <p class="kicker">✦ jogo de vestir + carrinho</p>
+      <Bubble as="h1" size="hero" text="provador" tone="lilac" />
+    </div>
+    <p class="fit-head__sub">Cada peça do guarda-roupa é um produto de verdade da loja. Veste, troca, sorteia e, quando gostar, leva o look inteiro com um clique.</p>
+    <Sticker name="butterfly" class="fit-head__bf float" style="--r:10deg" />
+  </section>
+  <div class="wrap">
+    <DressUp client:load catalog={catalog} />
+  </div>
+</Base>
+
+<style>
+  .fit-head { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 12px 40px; padding-block: 34px 26px; }
+  .fit-head > div { display: grid; gap: 10px; justify-items: start; }
+  .fit-head__sub { max-width: 54ch; padding-bottom: 14px; }
+  .fit-head__bf { width: 90px; right: 4%; top: 18px; }
+  @media (max-width: 860px) { .fit-head { grid-template-columns: 1fr; } .fit-head__bf { width: 60px; right: 0; } }
+</style>
