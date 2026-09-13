@@ -1,0 +1,10 @@
+---
+import { sticker, type StickerName } from '../lib/art';
+interface Props { name: StickerName; class?: string; style?: string }
+const { name, class: cls, style } = Astro.props;
+---
+<span class:list={['sticker pointer-events-none select-none', cls]} style={style} aria-hidden="true" set:html={sticker(name)} />
+<style>
+  .sticker { position: absolute; display: block; z-index: 3; filter: drop-shadow(2px 3px 0 rgb(43 22 56 / .18)); }
+  .sticker :global(svg) { width: 100%; height: auto; display: block; overflow: visible; }
+</style>

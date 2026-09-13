@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import '../styles/islands.css';
+import '../styles/os.css';
+import '../styles/shop.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Taskbar from '../islands/Taskbar';
+import CartWindow from '../islands/CartWindow';
+import MusicPlayer from '../islands/MusicPlayer';
+import BootScreen from '../islands/BootScreen';
+import MsnPopup from '../islands/MsnPopup';
+import { liteCatalog } from '../lib/catalog';
+
+interface Props { title?: string; description?: string; bodyClass?: string }
+const {
+  title,
+  description = 'Miguxa é uma loja (fictícia) de roupas e acessórios dos anos 2000: saint-tropez, baby look, conjunto de plush, crochê de praia e muito brilho. Monte seu look no provador.',
+  bodyClass,
+} = Astro.props;
+const fullTitle = title ? `${title} ✦ miguxa` : 'miguxa ✦ moda anos 2000 desde a discada';
+const catalog = await liteCatalog();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffb3de" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      try {
+        const r = document.documentElement;
+        r.dataset.motion = localStorage.getItem('miguxa:motion') === 'off' ? 'off' : 'on';
+        r.dataset.sparkles = localStorage.getItem('miguxa:sparkles') === 'off' ? 'off' : 'on';
+      } catch (e) {}
+    </script>
+    <ClientRouter />
+  </head>
+  <body class={bodyClass}>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <CartWindow client:load catalog={catalog} transition:persist="cart-window" />
+    <MusicPlayer client:load transition:persist="music-player" />
+    <MsnPopup client:idle transition:persist="msn" />
+    <Taskbar client:load transition:persist="taskbar" />
+    <BootScreen client:load transition:persist="boot" />
+
+    <script>
+      import '../scripts/desktop.ts';
+    </script>
+  </body>
+</html>

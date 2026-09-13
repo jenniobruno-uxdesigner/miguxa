@@ -1,0 +1,5 @@
+---
+interface Props { text: string; as?: 'h1' | 'h2' | 'h3' | 'p' | 'span'; size?: 'hero' | 'h2' | 'h3'; tone?: 'pink' | 'lilac' | 'baby' | 'chrome'; class?: string; id?: string }
+const { text, as: Tag = 'h2', size = 'h2', tone = 'pink', class: cls, id } = Astro.props;
+---
+<Tag id={id} class:list={[cls]}><span class:list={['bubble', `t-${size}`, tone !== 'pink' && `bubble--${tone}`]} data-text={text}>{text}</span></Tag>

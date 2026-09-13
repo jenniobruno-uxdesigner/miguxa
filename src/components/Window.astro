@@ -1,0 +1,41 @@
+---
+import { pixel } from '../lib/art';
+interface Props {
+  title: string;
+  icon?: string;
+  tone?: 'pink' | 'lilac' | 'baby' | 'mint' | 'butter';
+  hard?: boolean;
+  closable?: boolean;
+  drag?: boolean;
+  as?: 'section' | 'div' | 'aside' | 'article' | 'figure';
+  class?: string;
+  bodyClass?: string;
+  style?: string;
+  labelledby?: string;
+  pop?: boolean;
+  delay?: number;
+}
+const { title, icon = 'sparkle', tone = 'pink', hard, closable, drag, as: Tag = 'div', class: cls, bodyClass = 'win__body', style, labelledby, pop, delay = 0 } = Astro.props;
+const x = '<svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7m0-7l-7 7" stroke="#2b1638" stroke-width="2"/></svg>';
+const min = '<svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="#2b1638" stroke-width="2.4"/></svg>';
+const max = '<svg viewBox="0 0 10 10"><rect x="1.2" y="1.2" width="7.6" height="7.6" fill="none" stroke="#2b1638" stroke-width="1.8"/><path d="M1 2.5h8" stroke="#2b1638" stroke-width="2"/></svg>';
+---
+<Tag
+  class:list={['win', tone !== 'pink' && `win--${tone}`, hard && 'win--hard', pop && 'win-pop', cls]}
+  data-drag={drag ? '' : undefined}
+  aria-labelledby={labelledby}
+  style={[pop ? `animation-delay:${delay}ms` : '', style].filter(Boolean).join(';')}
+>
+  <div class="win__bar">
+    <span class="win__icon" set:html={pixel(icon, 16)} />
+    <span class="win__title">{title}</span>
+    <span class="win__ctrls">
+      <button type="button" class="win__btn" data-win-min aria-label={`minimizar janela ${title}`} aria-expanded="true" set:html={min} />
+      <span class="win__btn" aria-hidden="true" set:html={max} />
+      {closable
+        ? <button type="button" class="win__btn win__btn--close" data-win-close aria-label={`fechar janela ${title}`} set:html={x} />
+        : <span class="win__btn win__btn--close" aria-hidden="true" set:html={x} />}
+    </span>
+  </div>
+  <div class={bodyClass}><slot /></div>
+</Tag>

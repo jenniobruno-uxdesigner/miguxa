@@ -1,0 +1,25 @@
+---
+import { sticker } from '../lib/art';
+interface Props { size?: 'sm' | 'md' | 'lg'; tagline?: boolean; href?: string }
+const { size = 'md', tagline = true, href = '/' } = Astro.props;
+---
+<a href={href} class:list={['logo', `logo--${size}`]} aria-label="Miguxa, página inicial">
+  <span class="logo__word bubble" data-text="miguxa" aria-hidden="true">miguxa</span>
+  <span class="logo__star" aria-hidden="true" set:html={sticker('star-lilac')} />
+  <span class="logo__spark" aria-hidden="true" set:html={sticker('sparkle')} />
+  {tagline && <span class="logo__tag" aria-hidden="true">moda anos 2000 ✦ desde a discada</span>}
+</a>
+<style>
+  .logo { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; text-decoration: none; line-height: 1; padding-right: .6em; }
+  .logo__word { font-size: 46px; rotate: -4deg; transform-origin: left center; transition: rotate var(--dur-base) var(--ease-pop); }
+  .logo:hover .logo__word { rotate: -1deg; }
+  .logo--sm .logo__word { font-size: 34px; }
+  .logo--lg .logo__word { font-size: clamp(56px, 10vw, 110px); }
+  .logo__star { position: absolute; width: .62em; right: -.08em; top: -.18em; font-size: 46px; rotate: 14deg; filter: drop-shadow(1px 2px 0 rgb(43 22 56 / .25)); transition: rotate var(--dur-slow) var(--ease-pop); }
+  .logo--sm .logo__star { font-size: 34px; }
+  .logo--lg .logo__star { font-size: clamp(56px, 10vw, 110px); }
+  .logo:hover .logo__star { rotate: 194deg; }
+  .logo__spark { position: absolute; width: 14px; left: -10px; bottom: 20px; animation: twinkle 2.2s infinite; }
+  .logo__tag { font-family: var(--font-system); font-size: 10.5px; font-weight: 700; letter-spacing: .02em; margin-top: 2px; padding-left: 4px; color: var(--color-ink-soft); white-space: nowrap; }
+  .logo :global(svg) { width: 100%; height: auto; display: block; }
+</style>

@@ -1,0 +1,88 @@
+---
+import Logo from './Logo.astro';
+import Ticker from './Ticker.astro';
+import { pixel, sticker } from '../lib/art';
+import CartButton from '../islands/CartButton';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'início', icon: 'home' },
+  { href: '/loja', label: 'loja', icon: 'star' },
+  { href: '/provador', label: 'provador', icon: 'dress' },
+  { href: '/lookbook', label: 'lookbook', icon: 'camera' },
+  { href: '/sobre', label: 'sobre', icon: 'heart' },
+  { href: '/contato', label: 'contato', icon: 'mail' },
+];
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href) || (href === '/loja' && path.startsWith('/produto'));
+---
+<a href="#conteudo" class="skip">pular pro conteúdo</a>
+<Ticker id="ticker-top" items={[
+  'novo drop toda sexta às 20h',
+  'frete grátis acima de R$ 199',
+  'cupom XOXO10 dá 10% na 1ª compra :P',
+  'troca grátis em 30 dias',
+  'peça original 200X é única: viu, amou, levou',
+  'Pix com 5% off ou 3x sem juros',
+]} />
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <Logo />
+    <nav class="hdr__nav" aria-label="principal">
+      <ul>
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+              <span class="hdr__icon" set:html={pixel(n.icon, 24)} />
+              <span class="hdr__label">{n.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr__tools">
+      <form class="hdr__search" action="/loja" method="get" role="search">
+        <label class="sr-only" for="busca">buscar na loja</label>
+        <input id="busca" name="q" type="search" class="input" placeholder="busca a peça..." autocomplete="off" />
+        <button type="submit" aria-label="buscar" set:html={pixel('search', 18)} />
+        <span class="hdr__hand" aria-hidden="true" set:html={sticker('cursor')} />
+      </form>
+      <CartButton client:load transition:persist="cart-btn" />
+    </div>
+  </div>
+</header>
+<style>
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--color-butter); border: 2px solid var(--color-ink); padding: 8px 14px; font-weight: 700; }
+  .skip:focus { top: 10px; }
+  .hdr { position: relative; z-index: 20; border-bottom: 1.5px solid var(--color-grid); background: rgb(251 246 255 / .85); }
+  .hdr__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding-block: 16px 12px; }
+  .hdr__nav { border-left: 1.5px solid var(--color-grid); padding-left: 14px; }
+  .hdr__nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 68px; padding: 6px 8px 5px; border-radius: 10px; border: 1.5px solid transparent; text-decoration: none; font-family: var(--font-system); font-size: 12.5px; font-weight: 700; color: var(--color-ink-soft); transition: background var(--dur-fast), color var(--dur-fast); }
+  .hdr__icon { display: grid; transition: transform var(--dur-base) var(--ease-pop); }
+  .hdr__nav a:hover { color: var(--color-ink); background: #fff; border-color: var(--color-grid); }
+  .hdr__nav a:hover .hdr__icon { transform: translateY(-3px) rotate(-8deg); }
+  .hdr__nav a[aria-current="page"] { color: var(--color-ink); background: var(--color-pink-pale); border-color: var(--color-pink); }
+  .hdr__nav a[aria-current="page"] .hdr__label { text-decoration: underline wavy var(--color-pink-hot) 1.5px; text-underline-offset: 4px; }
+  .hdr__tools { display: flex; align-items: center; gap: 12px; }
+  .hdr__search { position: relative; display: flex; }
+  .hdr__search .input { width: 200px; min-height: 42px; border-radius: 6px 0 0 6px; border-width: 2px; border-color: var(--color-ink); font-size: 13.5px; }
+  .hdr__search button { display: grid; place-items: center; width: 44px; border: 2px solid var(--color-ink); border-left: 0; border-radius: 0 6px 6px 0; background: var(--color-pink); transition: background var(--dur-fast); }
+  .hdr__search button:hover { background: var(--color-pink-hot); }
+  .hdr__hand { position: absolute; width: 18px; right: 6px; bottom: -20px; rotate: -14deg; pointer-events: none; z-index: 2; }
+  .hdr__hand :global(svg) { width: 100%; display: block; }
+  @media (max-width: 1180px) {
+    .hdr__row { grid-template-columns: auto 1fr; }
+    .hdr__nav { grid-column: 1 / -1; grid-row: 2; border-left: 0; padding-left: 0; margin-inline: -1.5rem; overflow-x: auto; scrollbar-width: none; }
+    .hdr__nav ul { padding-inline: 1.5rem; width: max-content; }
+    .hdr__tools { justify-self: end; }
+  }
+  @media (max-width: 640px) {
+    .hdr__row { gap: 10px; padding-block: 12px 6px; }
+    .hdr__nav { margin-inline: -1rem; }
+    .hdr__nav ul { padding-inline: 1rem; }
+    .hdr__search { display: none; }
+    .hdr__nav a { flex-direction: row; min-width: 0; padding: 7px 10px; gap: 6px; }
+    .hdr__icon :global(svg) { width: 18px; height: 18px; }
+  }
+</style>

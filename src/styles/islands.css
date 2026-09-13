@@ -1,0 +1,59 @@
+/* estilos das ilhas Preact (componentes pequenos) */
+
+/* botão do carrinho no header */
+.cartbtn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 8px; border: 2px solid var(--color-ink); border-radius: 999px; background: linear-gradient(180deg, #fff, #f1e9fb); box-shadow: 3px 3px 0 var(--color-ink); font: 700 13px var(--font-mono); color: var(--color-ink); transition: transform var(--dur-fast), box-shadow var(--dur-fast); }
+.cartbtn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-ink); }
+.cartbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-ink); }
+.cartbtn svg { display: block; }
+.cartbtn__count { position: absolute; top: -9px; right: -9px; min-width: 24px; height: 24px; padding: 0 6px; display: grid; place-items: center; border: 2px solid var(--color-ink); border-radius: 999px; background: #fff; font: 700 12px var(--font-system); }
+.cartbtn__count.is-on { background: var(--color-pink); animation: win-pop .5s var(--ease-pop); }
+@media (max-width: 640px) { .cartbtn__label { display: none; } .cartbtn { padding: 4px 10px; } }
+
+/* tocando agora */
+.np { display: grid; gap: 6px; }
+.np__file { font: 700 13px var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np__by { font-size: 11.5px; color: var(--color-ink-soft); margin-top: -4px; }
+.np__eq { display: flex; align-items: flex-end; gap: 3px; height: 26px; padding: 3px 6px; background: #1c0e26; border-radius: 4px; }
+.np__eq i { flex: 1; height: 3px; background: linear-gradient(0deg, #9ef0d0, #ff9fd4); border-radius: 1px; }
+.np__eq.is-on i { animation: np-eq .6s ease-in-out infinite alternate; }
+@keyframes np-eq { from { height: 3px; } to { height: 20px; } }
+.np__ctrls { display: flex; gap: 8px; align-items: center; }
+.np__play { width: 40px; height: 34px; border: 2px solid var(--color-ink); border-radius: 6px; background: linear-gradient(180deg, #ffc9e7, #ff8fd0); font-size: 13px; color: var(--color-ink); box-shadow: 2px 2px 0 var(--color-ink); }
+.np__play:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--color-ink); }
+.np__open { min-width: 0; flex: 1; }
+
+/* playlist */
+.pl { list-style: none; margin: 0; padding: 0; counter-reset: pl; background: #fff; border: 1.5px solid var(--color-line); border-radius: 4px; }
+.pl li + li { border-top: 1px dotted var(--color-grid); }
+.pl button { width: 100%; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; min-height: 40px; padding: 6px 10px; border: 0; background: transparent; text-align: left; font: 13px var(--font-mono); color: var(--color-ink); }
+.pl button:hover { background: var(--color-lilac-pale); }
+.pl .is-on button { background: var(--color-pink); font-weight: 700; }
+.pl__n { color: var(--color-ink-soft); font-size: 11.5px; }
+.pl__d { font-size: 12px; }
+
+/* cupom da janela do MSN */
+.coupon-ok { display: grid; gap: 10px; justify-items: start; font-size: 13px; line-height: 1.5; }
+.coupon-ok code { font-weight: 700; background: var(--color-pink-pale); padding: 0 4px; border: 1px dashed var(--color-pink-hot); }
+
+/* newsletter */
+.nl { display: grid; gap: 6px; }
+.nl__row { display: flex; gap: 6px; }
+.nl__row .input { min-width: 0; }
+.nl__done { display: grid; gap: 6px; justify-items: start; font-size: 13.5px; animation: win-pop var(--dur-slow) var(--ease-pop); }
+.nl__done-title { font: 400 24px var(--font-display); color: var(--color-lilac-deep); }
+.nl__done small { display: block; color: var(--color-ink-soft); font-size: 11.5px; }
+.nl__done .link { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; }
+
+/* teaser do provador */
+.teaser { display: grid; }
+.teaser__stage { position: relative; aspect-ratio: 5 / 6; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 110%, rgb(255 255 255 / .9) 0 30%, transparent 31%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .35) 0 18px, transparent 18px 36px),
+    linear-gradient(180deg, #ffd6ee, #e4d6ff); }
+.teaser__stage { animation: teaser-in .45s var(--ease-pop); }
+@keyframes teaser-in { from { opacity: .3; transform: scale(.97); } }
+.teaser__doll { height: 96%; width: auto; filter: drop-shadow(3px 4px 0 rgb(43 22 56 / .12)); }
+.teaser__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-top: 1.5px solid var(--color-ink); background: #fff; font: 12.5px var(--font-system); }
+.teaser__btns { display: flex; gap: 4px; }
+.teaser__btns .xbtn { min-width: 38px; padding: 2px 8px; }

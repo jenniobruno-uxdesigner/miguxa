@@ -1,0 +1,38 @@
+---
+interface Props { items: string[]; tone?: 'pink' | 'holo'; id?: string }
+const { items, tone = 'pink', id = 'ticker' } = Astro.props;
+---
+<div class:list={['ticker', `ticker--${tone}`]} data-ticker>
+  <span class="ticker__edge checker" aria-hidden="true"></span>
+  <div class="ticker__viewport">
+    <ul class="ticker__track" id={id}>
+      {items.map((t) => <li>{t}</li>)}
+      {items.map((t) => <li aria-hidden="true">{t}</li>)}
+    </ul>
+  </div>
+  <button type="button" class="ticker__pause" data-ticker-toggle aria-controls={id} aria-pressed="false" aria-label="pausar letreiro">
+    <svg viewBox="0 0 10 10" aria-hidden="true"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/><path class="i-play" d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
+  </button>
+  <span class="ticker__edge checker" aria-hidden="true"></span>
+</div>
+<style>
+  .ticker { display: flex; align-items: stretch; height: 34px; border-block: 2px solid var(--color-ink); font-family: var(--font-system); font-size: 12.5px; font-weight: 700; overflow: hidden; color: var(--color-ink); }
+  .ticker--pink { background: linear-gradient(180deg, #ffd6ee, #ffb3de); }
+  .ticker--holo { background: var(--holo); }
+  .ticker__edge { width: 42px; flex: none; border-inline: 2px solid var(--color-ink); }
+  .ticker__edge:first-child { border-left: 0; }
+  .ticker__edge:last-child { border-right: 0; }
+  .ticker__viewport { flex: 1; overflow: hidden; display: flex; align-items: center; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .ticker__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 40s linear infinite; }
+  .ticker__track li { padding-inline: 24px; white-space: nowrap; position: relative; }
+  .ticker__track li::after { content: '✦'; position: absolute; right: -6px; color: var(--color-lilac-deep); }
+  .ticker:hover .ticker__track, .ticker.is-paused .ticker__track { animation-play-state: paused; }
+  .ticker__pause { width: 34px; flex: none; display: grid; place-items: center; border: 0; border-left: 2px solid var(--color-ink); background: #fff; color: var(--color-ink); }
+  .ticker__pause:hover { background: var(--color-butter); }
+  .ticker__pause svg { width: 11px; }
+  .ticker__pause .i-play { display: none; }
+  .ticker.is-paused .i-play { display: block; }
+  .ticker.is-paused .i-pause { display: none; }
+  @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
+  @media (max-width: 640px) { .ticker__edge { width: 16px; } }
+</style>

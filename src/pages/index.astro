@@ -1,0 +1,433 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import Sticker from '../components/Sticker.astro';
+import Bubble from '../components/Bubble.astro';
+import Pixel from '../components/Pixel.astro';
+import ProductRow from '../islands/ProductRow';
+import { NowPlaying, CouponOk, Newsletter, DollTeaser, Playlist } from '../islands/HomeBits';
+import { liteCatalog } from '../lib/catalog';
+import { vibes } from '../data/products';
+
+import hero from '../assets/img/e-hero-espiral.jpg';
+import vPaty from '../assets/img/l-parede-rosa.jpg';
+import vAxe from '../assets/img/v-axe-praia.jpg';
+import vEmo from '../assets/img/v-fotolog-emo.jpg';
+import vSkate from '../assets/img/v-skatista.jpg';
+import vPop from '../assets/img/v-balada-pop.jpg';
+import flatlay from '../assets/img/s-flatlay-garimpo.jpg';
+import garimpo from '../assets/img/s-garimpo-menina.jpg';
+import lk1 from '../assets/img/l-kombi.jpg';
+import lk2 from '../assets/img/l-praia-chapeu.jpg';
+import lk3 from '../assets/img/l-jaqueta-jeans.jpg';
+import lk4 from '../assets/img/l-van-zebra.jpg';
+import c1 from '../assets/img/c-polaroid-amigas.jpg';
+import c2 from '../assets/img/c-espelho-jeans.jpg';
+import c3 from '../assets/img/c-celular-mao.jpg';
+
+const catalog = await liteCatalog();
+const fresh = catalog.filter((p) => p.isNew).slice(0, 4);
+
+const covers: Record<string, any> = { patricinha: vPaty, 'axe-praia': vAxe, 'fotolog-emo': vEmo, skatista: vSkate, 'balada-pop': vPop };
+const coverPos: Record<string, string> = { patricinha: '50% 30%', 'axe-praia': '50% 30%', 'fotolog-emo': '50% 25%', skatista: '50% 30%', 'balada-pop': '50% 20%' };
+
+const film = [
+  { img: lk1, alt: 'Modelo sentada no porta-malas aberto de uma kombi laranja, de jeans e tênis', cap: 'kombi pra praia', pos: '50% 40%' },
+  { img: lk2, alt: 'Modelo de chapéu, top de biquíni e short jeans olhando o mar', cap: 'short + chapéu', pos: '50% 50%' },
+  { img: lk3, alt: 'Modelo de jaqueta jeans oversized e top rosa com calça jeans', cap: 'jeans total', pos: '50% 30%' },
+  { img: lk4, alt: 'Modelo com lenço de zebra e óculos escuros encostada numa van laranja', cap: 'lenço na cabeça', pos: '50% 35%' },
+];
+
+const scraps = [
+  { img: c1, who: 'xX_bia_gatinha_Xx', when: 'hoje, 14:02', text: 'chegou a saint-tropez!!! serviu certinho, tô usando até pra dormir kkkk' },
+  { img: c2, who: 'lukinhas_skt', when: 'ontem, 22:47', text: 'a baggy é mt boa de andar de skate. manda mais boné rosa pfv' },
+  { img: c3, who: 'mah_emo_forever', when: 'dom, 03:12', text: 'o provador me fez comprar o look inteiro. obrigada?? ¬¬ <3' },
+];
+---
+<Base>
+  <!-- 1. desktop / hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <Sticker name="butterfly" class="hero__bf float" style="--r:-12deg" />
+        <p class="kicker">✦ novo drop toda sexta às 20h</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="bubble t-hero" data-text="feita pra">feita pra</span>
+          <span class="bubble t-hero hero__l2" data-text="bombar no">bombar no</span>
+          <span class="hero__line3"><span class="bubble t-hero bubble--lilac" data-text="fotolog">fotolog</span><Sticker name="sparkle" class="hero__spark twinkle" /></span>
+        </h1>
+        <p class="hero__lead">Roupas e acessórios dos anos 2000, do axé na praia ao emo da Galeria. Peças originais garimpadas e releituras novas, do PP ao GG.</p>
+        <div class="hero__cta">
+          <a href="/loja" class="btn">ver a loja toda →</a>
+          <a href="/provador" class="btn btn--lilac">montar meu look</a>
+          <Sticker name="cursor" class="hero__cursor" />
+        </div>
+        <ul class="hero__links">
+          <li><a class="link" href="/loja?ordem=novidades">novidades</a></li>
+          <li><a class="link" href="/loja?tipo=original">peças originais</a></li>
+          <li><a class="link" href="/lookbook">lookbook</a></li>
+        </ul>
+      </div>
+
+      <div class="hero__photo">
+        <Sticker name="cd" class="hero__cd" />
+        <Window title="look_do_dia.jpg" icon="camera" tone="baby" hard drag pop delay={80} class="hero__win" bodyClass="hero__win-body">
+          <Image src={hero} alt="Modelo loira de óculos rosa usando conjunto de top frente única e pantalona com estampa psicodélica rosa" widths={[420, 640, 900]} sizes="(max-width: 1024px) 90vw, 420px" loading="eager" fetchpriority="high" class="hero__img" />
+          <a href="/produto/conjunto-espiral-rosa" class="hero__status">
+            <span><Pixel name="bag" size={14} /> 3 peças neste look</span>
+            <span>comprar o look →</span>
+          </a>
+        </Window>
+        <Sticker name="phone" class="hero__phone" />
+        <Sticker name="star-lilac" class="hero__star float" style="--r:12deg" />
+      </div>
+
+      <div class="hero__side">
+        <Window title="nova mensagem!" icon="msn" tone="mint" drag pop delay={260} closable class="hero__msn">
+          <CouponOk client:visible />
+        </Window>
+        <Window title="tocando agora" icon="music" tone="lilac" drag pop delay={380} class="hero__np">
+          <NowPlaying client:visible />
+        </Window>
+        <div class="note hero__note">
+          <span class="tape tape--lilac" aria-hidden="true"></span>
+          <p><b>coisas q eu quero:</b></p>
+          <ol>
+            <li>uma saint-tropez</li>
+            <li>crédito pro celular</li>
+            <li><s>ele me add no msn</s> ✓</li>
+            <li>__________</li>
+          </ol>
+        </div>
+        <Sticker name="tamagotchi" class="hero__tama" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. faixa holográfica -->
+  <section class="perks" aria-label="vantagens">
+    <div class="wrap perks__inner holo">
+      <span class="perks__edge checker" aria-hidden="true"></span>
+      <ul class="perks__list">
+        <li><Pixel name="monitor" size={34} /><p><b>frete grátis</b><span>acima de R$ 199</span></p></li>
+        <li><Pixel name="heart" size={34} /><p><b>troca fácil</b><span>30 dias pra trocar</span></p></li>
+        <li><Pixel name="disc" size={34} /><p><b>paga como quiser</b><span>Pix −5% ou 3x sem juros</span></p></li>
+        <li class="perks__join"><Pixel name="mail" size={34} /><p><b>clube miguxa</b><span><a class="link" href="#clube">cupom secreto no e-mail</a></span></p></li>
+      </ul>
+      <span class="perks__edge checker" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- 3. novidades -->
+  <section class="wrap sec" aria-labelledby="novidades-title">
+    <Window title="C:\Minhas Compras\novidades" icon="folder" tone="lilac" class="fresh" bodyClass="fresh__body">
+      <div class="sec__head">
+        <Bubble id="novidades-title" text="chegou agora" />
+        <p class="sec__sub">o drop da semana, direto do garimpo e da costureira</p>
+        <a class="link sec__more" href="/loja?ordem=novidades">ver todas as novidades →</a>
+      </div>
+      <ProductRow client:visible items={fresh} label="novidades" />
+    </Window>
+  </section>
+
+  <!-- 4. tribos -->
+  <section class="sec tribes" aria-labelledby="tribos-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--center">
+        <p class="kicker">✦ qual é a sua?</p>
+        <Bubble id="tribos-title" text="escolha sua tribo" tone="baby" />
+        <p class="sec__sub">cada tribo é uma playlist de peças. clica no CD e vê tudo que combina.</p>
+      </div>
+      <ul class="cds">
+        {vibes.map((v, i) => (
+          <li style={`--i:${i}; --c:${v.color}`}>
+            <a href={`/loja?tribo=${v.id}`} class="cd">
+              <span class="cd__disc" aria-hidden="true"><Sticker name="cd" class="cd__disc-art" /></span>
+              <span class="cd__case">
+                <Image src={covers[v.id]} alt="" width={320} height={320} class="cd__cover" style={`object-position:${coverPos[v.id]}`} />
+                <span class="cd__spine" aria-hidden="true"></span>
+                <span class="cd__label"><b>{v.label}</b><small>{v.tagline}</small></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. provador -->
+  <section class="wrap sec fit" aria-labelledby="provador-title">
+    <div class="fit__demo">
+      <Window title="provador_miguxa.exe" icon="dress" tone="pink" hard drag bodyClass="fit__win">
+        <DollTeaser client:visible />
+      </Window>
+      <Sticker name="heart" class="fit__heart float" />
+    </div>
+    <div class="fit__copy">
+      <p class="kicker">✦ jogo de vestir, só que de verdade</p>
+      <Bubble id="provador-title" text="monta o look antes de comprar" tone="pink" />
+      <p>Lembra dos jogos de vestir boneca? O nosso provador é igual, mas cada peça é um produto da loja. Você vê se combina, sabe quanto dá e leva o conjunto inteiro num clique.</p>
+      <ol class="steps">
+        <li><span class="steps__n">1</span><div><b>veste a boneca</b><p>blusinha, calça, sapato, óculos, bolsa e cabelo</p></div></li>
+        <li><span class="steps__n">2</span><div><b>vê o total na hora</b><p>com o preço de cada peça e o que falta pro frete grátis</p></div></li>
+        <li><span class="steps__n">3</span><div><b>leva o look todo</b><p>escolhe os tamanhos e manda tudo pro carrinho</p></div></li>
+      </ol>
+      <a href="/provador" class="btn">abrir o provador →</a>
+    </div>
+  </section>
+
+  <!-- 6. história: original x releitura -->
+  <section class="sec story" aria-labelledby="scrap-title">
+    <div class="wrap story__grid">
+      <div class="story__photos">
+        <figure class="polaroid story__p1">
+          <span class="tape" aria-hidden="true"></span>
+          <Image src={flatlay} alt="Mesa com peças garimpadas: bolsa dourada, top estampado, jeans, câmera, colares e fotos" widths={[360, 560]} sizes="(max-width: 860px) 70vw, 380px" />
+          <figcaption>garimpo de sábado ✦ 2026</figcaption>
+        </figure>
+        <figure class="polaroid story__p2">
+          <span class="tape tape--lilac" aria-hidden="true"></span>
+          <Image src={garimpo} alt="Pessoa olhando araras de roupas usadas num brechó" widths={[300, 480]} sizes="(max-width: 860px) 50vw, 280px" style="object-position: 70% 50%" />
+          <figcaption>caçando peça rara</figcaption>
+        </figure>
+        <Sticker name="lips" class="story__lips" />
+      </div>
+      <div class="story__copy">
+        <p class="kicker">✦ original × releitura</p>
+        <Bubble id="scrap-title" text="toda peça tem um scrap" tone="lilac" />
+        <p>Metade da loja vem de garimpo: brechós, bazares de igreja e o fundo do armário das tias. A outra metade a gente refaz, com a modelagem da época e tecido que aguenta a máquina de lavar.</p>
+        <div class="story__cards">
+          <div class="story__card">
+            <span class="badge badge--orig">original 200X</span>
+            <p>Peça da época, higienizada e revisada. É única: se tem só 1, é só 1 mesmo.</p>
+          </div>
+          <div class="story__card">
+            <span class="badge badge--relei">releitura</span>
+            <p>Feita hoje, inspirada no arquivo. Tem grade do PP ao GG e volta ao estoque.</p>
+          </div>
+        </div>
+        <a class="link" href="/loja?tipo=original">ver só as peças originais →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. coleção -->
+  <section class="sec coll" aria-labelledby="colecao-title">
+    <div class="wrap coll__head">
+      <Bubble id="colecao-title" text="verão na laje" tone="chrome" />
+      <p class="sec__sub">a coleção de 2026 que parece foto de câmera digital de 2004</p>
+      <a href="/lookbook" class="btn btn--baby">ver o lookbook →</a>
+    </div>
+    <div class="film scroll-x" tabindex="0" aria-label="fotos da coleção verão na laje, role para o lado">
+      <ul class="film__strip">
+        {film.map((f, i) => (
+          <li class="film__frame">
+            <Image src={f.img} alt={f.alt} width={420} height={525} style={`object-position:${f.pos}`} />
+            <span class="film__cap">{String(i + 1).padStart(2, '0')}A ✦ {f.cap}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. comunidade -->
+  <section class="wrap sec comm" aria-labelledby="comunidade-title">
+    <div class="sec__head">
+      <Bubble id="comunidade-title" text="a comunidade" tone="pink" />
+      <p class="sec__sub">recados, trilha sonora e o clube. tudo em janelinha, como deve ser.</p>
+    </div>
+    <div class="comm__grid">
+      <Window title="mural de scraps (3 novos)" icon="heart" tone="pink" class="comm__scraps" drag>
+        <ul class="scraps">
+          {scraps.map((s) => (
+            <li>
+              <Image src={s.img} alt="" width={96} height={96} class="scraps__pic" />
+              <div>
+                <p class="scraps__who"><b>{s.who}</b> <small>{s.when}</small></p>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="scraps__note">recados ilustrativos de uma loja fictícia</p>
+      </Window>
+      <Window title="playlist.m3u" icon="music" tone="lilac" class="comm__pl" drag>
+        <Playlist client:visible />
+        <p class="scraps__note">chiptune original, feito no navegador</p>
+      </Window>
+      <Window title="entra no clube!" icon="mail" tone="butter" class="comm__club" drag>
+        <div id="clube" class="club">
+          <Sticker name="envelope" class="club__env float" />
+          <p class="club__title">clube miguxa</p>
+          <p>Aviso do drop de sexta antes de todo mundo e um cupom secreto por mês.</p>
+          <Newsletter client:visible />
+        </div>
+      </Window>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding-block: 36px 56px; overflow: clip; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .92fr) minmax(0, .58fr); gap: 34px; align-items: start; }
+  .hero__copy { position: relative; padding-top: 40px; z-index: 4; }
+  .hero__bf { width: 92px; left: auto; right: 6%; top: 18px; rotate: 14deg; }
+  .hero__title { margin: 18px 0 20px; display: grid; justify-items: start; gap: 0; }
+  .hero__l2 { margin-left: .5em; }
+  .hero__title .bubble { white-space: nowrap; }
+  @media (max-width: 1180px) { .hero__l2 { margin-left: .3em; } }
+  .hero__line3 { position: relative; display: inline-block; margin-left: .15em; }
+  .hero__spark { width: 38px; right: -34px; top: -6px; }
+  .hero__lead { max-width: 44ch; font-size: 16px; }
+  .hero__cta { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero__cursor { width: 26px; left: 186px; top: 30px; rotate: -8deg; }
+  .hero__links { display: flex; gap: 18px; list-style: none; padding: 0; margin: 22px 0 0; font-size: 13.5px; }
+
+  .hero__photo { position: relative; padding-top: 30px; }
+  .hero__win { position: relative; z-index: 2; rotate: 1.5deg; }
+  :global(.hero__win-body) { padding: 8px; background: #fff; border-radius: 0 0 4px 4px; }
+  .hero__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; display: block; border: 1.5px solid var(--color-ink); }
+  .hero__status { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 6px 8px; border: 1.2px solid var(--color-line); border-radius: 3px; font: 700 12px var(--font-system); text-decoration: none; background: var(--color-baby-pale); transition: background var(--dur-fast); }
+  .hero__status span { display: inline-flex; gap: 6px; align-items: center; }
+  .hero__status:hover { background: var(--color-pink-pale); }
+  .hero__cd { width: 150px; left: -70px; top: -26px; z-index: 1; animation: spin 14s linear infinite; }
+  .hero__phone { width: 88px; left: -54px; bottom: 40px; rotate: -18deg; z-index: 3; }
+  .hero__star { width: 74px; right: -30px; top: -10px; }
+
+  .hero__side { position: relative; display: grid; gap: 18px; padding-top: 34px; }
+  .hero__msn { rotate: -1.5deg; }
+  .hero__np { rotate: 1deg; }
+  .hero__note { rotate: -3deg; margin-top: 4px; }
+  .hero__note ol { margin: 4px 0 0; padding-left: 20px; }
+  .hero__tama { width: 70px; right: -22px; bottom: -40px; rotate: 16deg; }
+
+  @media (max-width: 1180px) {
+    .hero__grid { grid-template-columns: 1.1fr .9fr; }
+    .hero__side { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); align-items: start; padding-top: 12px; }
+    .hero__tama { display: none; }
+  }
+  @media (max-width: 860px) {
+    .hero { padding-top: 16px; }
+    .hero__grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero__copy { padding-top: 26px; }
+    .hero__photo { width: min(88%, 440px); margin-inline: auto; }
+    .hero__side { grid-template-columns: 1fr 1fr; }
+    .hero__note { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero__title .bubble { white-space: normal; }
+    .hero__bf { width: 64px; left: auto; right: 0; top: -8px; }
+    .hero__cursor { display: none; }
+    .hero__cta .btn { flex: 1 1 100%; }
+    .hero__side { grid-template-columns: 1fr; }
+    .hero__cd { width: 110px; left: -40px; }
+    .hero__phone { width: 64px; left: -30px; }
+    .hero__star { width: 56px; right: -18px; }
+  }
+
+  /* ---------- faixa holográfica ---------- */
+  .perks__inner { display: flex; align-items: stretch; border: 2px solid var(--color-ink); border-radius: 10px; overflow: hidden; box-shadow: 5px 5px 0 var(--color-ink); animation: holo-shift 9s linear infinite; }
+  .perks__edge { width: 28px; flex: none; }
+  .perks__list { flex: 1; list-style: none; margin: 0; padding: 16px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .perks__list li { display: flex; align-items: center; gap: 12px; }
+  .perks__list b { display: block; font-size: 15px; }
+  .perks__list span { font-size: 13px; }
+  @media (max-width: 900px) { .perks__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .perks__list { grid-template-columns: 1fr; padding: 14px; } .perks__edge { width: 14px; } }
+
+  /* ---------- seções ---------- */
+  .sec { margin-top: 96px; }
+  .sec__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 18px; margin-bottom: 24px; }
+  .sec__head--center { flex-direction: column; align-items: center; text-align: center; }
+  .sec__sub { font-size: 14px; color: var(--color-ink-soft); flex: 1 1 260px; padding-bottom: 8px; }
+  .sec__head--center .sec__sub { flex: none; }
+  .sec__more { padding-bottom: 10px; font-size: 13.5px; }
+  :global(.fresh__body) { padding: 22px 22px 26px; background: linear-gradient(180deg, #fff, var(--color-lilac-pale)); }
+  @media (max-width: 640px) { :global(.fresh__body) { padding: 16px 12px 18px; } .sec { margin-top: 72px; } }
+
+  /* ---------- CDs ---------- */
+  .tribes { position: relative; padding-block: 12px; }
+  .cds { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .cds li { rotate: calc((var(--i) - 2) * 2.2deg); }
+  .cd { position: relative; display: block; text-decoration: none; padding-right: 12%; }
+  .cd__disc { position: absolute; z-index: 1; top: 6%; right: 0; width: 80%; aspect-ratio: 1; translate: -8% 0; transition: translate var(--dur-slow) var(--ease-pop), rotate var(--dur-slow) var(--ease-out); }
+  .cd__disc :global(.cd__disc-art) { position: absolute; inset: 0; width: 100%; }
+  .cd__case { position: relative; z-index: 2; display: block; aspect-ratio: 1; background: #fff; border: 2px solid var(--color-ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--c); overflow: hidden; transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base); }
+  .cd__cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cd__case::after { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgb(255 255 255 / .55) 0%, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / .25) 100%); pointer-events: none; }
+  .cd__spine { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(180deg, rgb(43 22 56 / .5) 0 2px, rgb(255 255 255 / .6) 2px 6px); border-right: 1.5px solid var(--color-ink); }
+  .cd__label { position: absolute; left: 20px; right: 8px; bottom: 8px; padding: 6px 8px; background: #fff; border: 1.5px solid var(--color-ink); border-radius: 3px; font-family: var(--font-system); line-height: 1.25; }
+  .cd__label b { display: block; font-size: 14px; }
+  .cd__label small { display: block; font-size: 11px; color: var(--color-ink-soft); }
+  .cd:hover .cd__disc, .cd:focus-visible .cd__disc { translate: 34% 0; rotate: 200deg; }
+  .cd:hover .cd__case, .cd:focus-visible .cd__case { transform: translateY(-6px); box-shadow: 6px 8px 0 var(--c); }
+  @media (max-width: 1024px) {
+    .cds { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 230px; overflow-x: auto; padding: 10px 50px 24px 6px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--color-pink) transparent; }
+    .cds li { scroll-snap-align: start; rotate: 0deg; }
+    .cd__disc { translate: 22% 0; }
+  }
+
+  /* ---------- provador ---------- */
+  .fit { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .fit__demo { position: relative; max-width: 440px; justify-self: center; width: 100%; }
+  :global(.fit__win) { padding: 0; }
+  .fit__heart { width: 80px; right: -28px; top: -30px; }
+  .fit__copy { display: grid; gap: 16px; justify-items: start; }
+  .fit__copy > p { max-width: 52ch; }
+  .steps { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 12px; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; }
+  .steps__n { flex: none; width: 38px; height: 38px; display: grid; place-items: center; font: 400 22px var(--font-display); background: var(--color-butter); border: 2px solid var(--color-ink); border-radius: 50%; box-shadow: 2px 2px 0 var(--color-ink); }
+  .steps b { font-size: 15px; }
+  .steps p { font-size: 13.5px; color: var(--color-ink-soft); }
+  @media (max-width: 860px) { .fit { grid-template-columns: 1fr; gap: 36px; } .fit__copy { order: -1; } }
+
+  /* ---------- história ---------- */
+  .story { background: linear-gradient(180deg, transparent, var(--color-pink-pale) 20%, var(--color-pink-pale) 80%, transparent); padding-block: 70px; }
+  .story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .story__photos { position: relative; min-height: 520px; }
+  .story__p1 { position: absolute; width: 68%; left: 0; top: 0; rotate: -4deg; }
+  .story__p1 :global(img) { aspect-ratio: 4 / 5; }
+  .story__p2 { position: absolute; width: 50%; right: 2%; bottom: 0; rotate: 5deg; }
+  .story__p2 :global(img) { aspect-ratio: 1; }
+  .story__lips { width: 90px; right: 14%; top: 8%; rotate: 16deg; }
+  .story__copy { display: grid; gap: 16px; justify-items: start; }
+  .story__copy > p { max-width: 52ch; }
+  .story__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+  .story__card { background: #fff; border: 1.5px solid var(--color-ink); border-radius: 8px; padding: 12px; display: grid; gap: 8px; justify-items: start; box-shadow: 3px 3px 0 var(--color-lilac); }
+  .story__card p { font-size: 13px; }
+  @media (max-width: 860px) {
+    .story__grid { grid-template-columns: 1fr; }
+    .story__photos { min-height: 0; aspect-ratio: 1 / .95; }
+  }
+  @media (max-width: 480px) { .story__cards { grid-template-columns: 1fr; } }
+
+  /* ---------- coleção / filme ---------- */
+  .coll__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; margin-bottom: 26px; }
+  .coll__head .sec__sub { flex: 1 1 240px; }
+  .film { padding-bottom: 8px; }
+  .film__strip { list-style: none; margin: 0 auto; padding: 22px 24px; display: flex; gap: 14px; width: max-content; min-width: 100%; justify-content: center; background: #1c0e26;
+    background-image: radial-gradient(circle, #fbf6ff 45%, transparent 50%), radial-gradient(circle, #fbf6ff 45%, transparent 50%);
+    background-size: 22px 12px, 22px 12px; background-position: 0 5px, 0 calc(100% - 5px); background-repeat: repeat-x; }
+  .film__frame { position: relative; width: clamp(200px, 22vw, 290px); flex: none; border: 3px solid #3a2a48; }
+  .film__frame :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; filter: saturate(1.1) contrast(1.04); }
+  .film__cap { position: absolute; left: 6px; bottom: 6px; font: 700 11px var(--font-mono); color: #ffb86b; text-shadow: 0 0 4px rgb(255 120 40 / .7); }
+
+  /* ---------- comunidade ---------- */
+  .comm__grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; align-items: start; }
+  .comm__scraps { rotate: -.8deg; }
+  .comm__club { rotate: .8deg; }
+  .scraps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .scraps li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 13px; padding-bottom: 12px; border-bottom: 1px dashed var(--color-grid); }
+  .scraps__pic { width: 56px; height: 56px; object-fit: cover; border: 1.5px solid var(--color-ink); border-radius: 4px; }
+  .scraps__who { font-family: var(--font-system); font-size: 12.5px; color: var(--color-lilac-deep); }
+  .scraps__who small { color: var(--color-ink-soft); font-weight: 400; }
+  .scraps__note { font-size: 11px; color: var(--color-ink-soft); margin-top: 8px; }
+  .club { position: relative; display: grid; gap: 10px; }
+  .club__env { width: 64px; right: -6px; top: -8px; rotate: 10deg; }
+  .club__title { font: 400 26px var(--font-display); }
+  .club > p:not(.club__title) { font-size: 13.5px; max-width: 30ch; }
+  @media (max-width: 1024px) { .comm__grid { grid-template-columns: 1fr 1fr; } .comm__scraps { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .comm__grid { grid-template-columns: 1fr; } .comm__scraps, .comm__club { rotate: 0deg; } }
+</style>

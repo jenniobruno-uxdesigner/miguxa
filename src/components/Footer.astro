@@ -1,0 +1,71 @@
+---
+import Logo from './Logo.astro';
+import Ticker from './Ticker.astro';
+import { pixel } from '../lib/art';
+---
+<footer class="ftr">
+  <Ticker id="ticker-bottom" tone="holo" items={['brinde surpresa em compras acima de R$ 299', 'drop novo toda sexta', 'seja miguxa', 'fica online com a gente', 'peças originais + releituras']} />
+  <div class="ftr__sky" aria-hidden="true"></div>
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <Logo size="sm" />
+      <p>Roupas e acessórios dos anos 2000, garimpados e relidos com carinho (e muito brilho).</p>
+      <p class="ftr__badge"><span set:html={pixel('monitor', 18)} /> melhor visualizado em 800×600 com internet discada</p>
+    </div>
+    <nav class="ftr__cols" aria-label="rodapé">
+      <div>
+        <h2>loja</h2>
+        <ul>
+          <li><a href="/loja">ver tudo</a></li>
+          <li><a href="/loja?ordem=novidades">novidades</a></li>
+          <li><a href="/loja?tipo=original">peças originais</a></li>
+          <li><a href="/provador">provador</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ajuda</h2>
+        <ul>
+          <li><a href="/sobre#faq">perguntas frequentes</a></li>
+          <li><a href="/sobre#tamanhos">guia de tamanhos</a></li>
+          <li><a href="/sobre#faq">trocas e frete</a></li>
+          <li><a href="/contato">fala com a gente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>miguxa</h2>
+        <ul>
+          <li><a href="/sobre">quem somos</a></li>
+          <li><a href="/lookbook">lookbook</a></li>
+          <li><a href="/creditos">créditos das fotos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap ftr__legal">
+    <p><strong>A Miguxa é uma loja fictícia</strong>, criada como projeto de portfólio. Nenhum produto é vendido e nenhum pagamento é processado.</p>
+    <p>© 2002–2026 miguxa ✦ fotos: <a href="/creditos">Unsplash</a></p>
+  </div>
+</footer>
+<style>
+  .ftr { position: relative; margin-top: 96px; padding-bottom: var(--taskbar-h); background: var(--color-plum); color: #efe6f7; overflow: hidden; }
+  .ftr__sky { position: absolute; inset: 34px 0 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 20%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 70%, #ffd6ee 50%, transparent 51%),
+      radial-gradient(2px 2px at 35% 35%, #c7b3ff 50%, transparent 51%), radial-gradient(1px 1px at 48% 80%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 60% 15%, #a8daff 50%, transparent 51%), radial-gradient(1px 1px at 72% 55%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 86% 30%, #ff7ac6 50%, transparent 51%), radial-gradient(1px 1px at 94% 85%, #fff 50%, transparent 51%);
+    background-size: 380px 260px; animation: twinkle 5s ease-in-out infinite; }
+  .ftr__grid { position: relative; display: grid; grid-template-columns: 1.1fr 2fr; gap: 40px; padding-block: 56px 36px; }
+  .ftr__brand p { max-width: 36ch; margin-top: 14px; font-size: 13.5px; color: #d9cde6; }
+  .ftr__brand :global(.logo__tag) { color: #bfb0cf; }
+  .ftr__badge { display: inline-flex; gap: 8px; align-items: center; border: 1.5px dashed #6b5883; padding: 6px 10px; border-radius: 6px; font-family: var(--font-system); font-size: 11.5px !important; }
+  .ftr__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .ftr__cols h2 { font-family: var(--font-system); font-size: 13px; font-weight: 700; color: var(--color-pink); margin-bottom: 12px; }
+  .ftr__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ftr__cols a, .ftr__legal a { color: #efe6f7; text-decoration: none; font-size: 13.5px; background-image: linear-gradient(var(--color-pink), var(--color-pink)); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--dur-base) var(--ease-out); }
+  .ftr__cols a:hover, .ftr__legal a:hover { background-size: 100% 1.5px; }
+  .ftr__legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 18px 26px; border-top: 1px solid #3c2a4c; font-size: 12.5px; color: #bfb0cf; }
+  .ftr__legal strong { color: #fff; }
+  @media (max-width: 860px) { .ftr__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ftr__cols { grid-template-columns: 1fr 1fr; } }
+</style>

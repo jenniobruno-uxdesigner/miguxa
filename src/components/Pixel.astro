@@ -1,0 +1,6 @@
+---
+import { pixel } from '../lib/art';
+interface Props { name: string; size?: number; label?: string; class?: string }
+const { name, size = 16, label, class: cls } = Astro.props;
+---
+<span class:list={['inline-grid shrink-0', cls]} set:html={pixel(name, size, label)} />
