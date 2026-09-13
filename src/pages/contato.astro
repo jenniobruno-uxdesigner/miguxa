@@ -43,6 +43,6 @@ import ContactMsn from '../islands/ContactMsn';
   .ct-side__t { font-weight: 700; margin-bottom: 6px; }
   .ct-side ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
   .ct-side__note { rotate: 2deg; margin: 8px 10px; }
-  @media (max-width: 960px) { .ct-layout { grid-template-columns: 1fr; } .ct-side { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 960px) { .ct-layout { grid-template-columns: minmax(0, 1fr); } .ct-side { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .ct-side { grid-template-columns: 1fr; } .ct-head__heart { display: none; } .ct-head__env { width: 64px; right: 2%; } }
 </style>

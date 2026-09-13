@@ -224,7 +224,7 @@
 .ct__send { display: flex; justify-content: flex-end; }
 .ct__done { padding: 18px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #f5fffa; }
 @media (max-width: 760px) {
-  .ct__grid { grid-template-columns: 1fr; }
+  .ct__grid { grid-template-columns: minmax(0, 1fr); }
   .ct__contacts { border-right: 0; border-bottom: 1.5px solid var(--color-line); }
   .ct__list { grid-template-columns: 1fr 1fr; }
   .ct__row { grid-template-columns: 1fr; }
