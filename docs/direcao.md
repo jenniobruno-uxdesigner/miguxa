@@ -70,5 +70,14 @@ Outras páginas: **Loja** (Explorer com ícones grandes/detalhes, filtros, busca
 - **Tokens:** `--dur-fast 120ms`, `--dur-base 240ms`, `--dur-slow 520ms`, `--ease-pop cubic-bezier(.34,1.56,.64,1)`, `--ease-out cubic-bezier(.22,1,.36,1)`.
 - Rastro de brilho no cursor (desktop, desligável no Painel de controle). Tudo desliga com reduced motion.
 
+## Revisão sênior (2026-09-13)
+| # | Área | Decisão fraca | Por que enfraquecia | Correção aplicada |
+|---|---|---|---|---|
+| 1 | Visual | Título do hero numa linha gigante espremia a janela da foto e o letreiro perdia o gradiente | a foto (o produto) virava detalhe e o título parecia um borrão escuro | título em 3 linhas com recuo em escada, grid com `minmax(0, …)`, letreiro refeito (contorno em `paint-order` + preenchimento por linha no `::after`) |
+| 2 | UX | Pontos do lookbook em cima do rosto das modelos; perfil do flog empurrava o feed no mobile | escondia a expressão da foto e atrasava o conteúdo em 1 tela inteira | pontos reposicionados para as peças; no mobile o perfil vira um cartão compacto |
+| 3 | Mobile | Boneca do provador cortada no quadril e total do look 3 telas abaixo | a demonstração principal perdia sentido no celular | boneca posicionada por altura absoluta e barra fixa "N peças · total · levar o look" |
+| 4 | Técnica | Carrinho renderizado no servidor vazio e no navegador cheio; página de produto vazando 72px na horizontal | aviso de hidratação e layout distorcido na 1ª abertura; rolagem lateral no celular | carrinho monta só no cliente; colunas do produto com `minmax(0, 1fr)` |
+| 5 | Conversão | "Combina com" deixava um buraco com 3 peças; aviso de cartão quebrado em colunas no checkout | o fim da página de produto parecia inacabado e o momento do pagamento parecia bugado | card de atalho para o provador completando a linha; aviso de pagamento reescrito como bloco único |
+
 ## Stack
 Astro 7 + TypeScript + Tailwind v4, ilhas Preact com nanostores (carrinho persistente), `ClientRouter` com `transition:persist` para a música e a barra de tarefas continuarem entre páginas. Chiptune original sintetizado com Web Audio (sem arquivos de áudio nem direitos autorais).

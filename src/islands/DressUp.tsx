@@ -239,6 +239,13 @@ export default function DressUp({ catalog }: { catalog: LiteProduct[] }) {
         </div>
       </aside>
 
+      {!checkout && pieces.length > 0 && (
+        <div class="du__mbar">
+          <p>{pieces.length} {pieces.length === 1 ? 'peça' : 'peças'} no look<b>{brl(total)}</b></p>
+          <button type="button" class="btn btn--sm" onClick={() => { openCheckout(); document.querySelector('.du__sum')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>levar o look →</button>
+        </div>
+      )}
+
       <section class="du__saved" aria-labelledby="saved-title">
         <h2 id="saved-title" class="du__saved-title">meus looks salvos <small>(ficam só neste navegador)</small></h2>
         {saved.length === 0 ? (

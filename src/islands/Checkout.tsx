@@ -147,7 +147,7 @@ export default function Checkout({ catalog }: { catalog: LiteProduct[] }) {
           <div class="co__done-head">
             <span class="co__done-art" dangerouslySetInnerHTML={{ __html: sticker('heart') }} />
             <div>
-              <h2 class="co__done-title">pedido {order.id} concluído \o/</h2>
+              <h2 class="co__done-title">pedido <span class="co__nowrap">{order.id}</span> concluído \o/</h2>
               <p>{order.items} {order.items === 1 ? 'peça' : 'peças'} · {brl(order.total)} · confirmação iria para <b>{order.email}</b></p>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function Checkout({ catalog }: { catalog: LiteProduct[] }) {
                         {[1, 2, 3].filter((n) => n === 1 || after + shipping >= 90).map((n) => <option value={String(n)} key={n}>{n}x de {brl((after + shipping) / n)} sem juros</option>)}
                       </select>
                     </Field>
-                    <p class="co__safe"><span dangerouslySetInnerHTML={{ __html: pixel('smile', 16) }} /> Nesta demonstração a gente <b>não pede dados de cartão</b>. Numa loja real, eles iriam direto pro gateway de pagamento.</p>
+                    <p class="co__safe"><span class="co__safe-icon" dangerouslySetInnerHTML={{ __html: pixel('smile', 16) }} /><span>Nesta demonstração a gente <b>não pede dados de cartão</b>. Numa loja real, eles iriam direto pro gateway de pagamento.</span></p>
                   </div>
                 )}
                 {d.pag === 'boleto' && <p class="co__safe">O boleto (de mentirinha) apareceria na tela final e no seu e-mail.</p>}

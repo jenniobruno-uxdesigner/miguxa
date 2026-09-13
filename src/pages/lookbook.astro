@@ -88,5 +88,5 @@ const posts = await Promise.all(
     .lb-layout { grid-template-columns: 1fr; }
     .lb-side { position: static; grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 640px) { .lb-side { grid-template-columns: 1fr; } .lb-head__lips { display: none; } .lb-head__phone { width: 56px; right: 2%; } }
+  @media (max-width: 640px) { .lb-side { grid-template-columns: 1fr; } .lb-side > :last-child, .lb-prof__pic, .lb-prof__bio { display: none; } .lb-head__lips { display: none; } .lb-head__phone { width: 44px; right: 0; top: 4px; } }
 </style>

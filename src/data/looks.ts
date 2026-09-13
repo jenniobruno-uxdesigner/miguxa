@@ -35,14 +35,14 @@ export const looks: Look[] = [
     id: 'gatinha', title: 'gatinha de sábado', date: 'sáb, 10/01/2026 · 16:20', vibe: 'fotolog-emo', img: oncinha,
     alt: 'Modelo de cabelo rosa e azul com tiara de orelhinha, vestido rosa estampado, meias 7/8 pretas e coturno',
     caption: 'vestido rosa de bichinho + meia 7/8 + coturno. minha mãe disse q parece fantasia, eu disse q é moda ¬¬',
-    spots: [{ x: 48, y: 58, slug: 'conjunto-espiral-rosa' }, { x: 44, y: 84, slug: 'coturno-fivelas-fotolog' }, { x: 47, y: 25, slug: 'presilha-borboleta-strass' }],
+    spots: [{ x: 48, y: 58, slug: 'conjunto-espiral-rosa' }, { x: 44, y: 84, slug: 'coturno-fivelas-fotolog' }, { x: 38, y: 21, slug: 'presilha-borboleta-strass' }],
     comments: [{ who: 'emo_do_bairro', text: 'a meia 7/8 com coturno é tudo' }, { who: 'lari.flog', text: 'add nos favoritos ✓' }],
   },
   {
     id: 'rosa', title: 'rosa até o cadarço', date: 'dom, 11/01/2026 · 11:05', vibe: 'patricinha', img: moletom,
     alt: 'Modelo de óculos escuros fazendo pose com conjunto esportivo rosa-claro de jaqueta e calça',
     caption: 'conjunto rosa do avesso ao direito. roteiro: shopping, cinema e casquinha. nessa ordem.',
-    spots: [{ x: 58, y: 38, slug: 'conjunto-moletom-chiclete' }, { x: 44, y: 17, slug: 'oculos-gatinho-menta' }, { x: 56, y: 66, slug: 'conjunto-plush-lilas' }],
+    spots: [{ x: 58, y: 38, slug: 'conjunto-moletom-chiclete' }, { x: 34, y: 13, slug: 'oculos-gatinho-menta' }, { x: 56, y: 66, slug: 'conjunto-plush-lilas' }],
     comments: [{ who: 'patyzinha_2002', text: 'mt diva. o óculos é da loja?' }, { who: 'miguxa_oficial', text: 'parecido com o gatinho Menta ^^' }],
   },
   {
@@ -63,7 +63,7 @@ export const looks: Look[] = [
     id: 'sol', title: 'sol, óculos e protetor', date: 'sáb, 17/01/2026 · 14:48', vibe: 'axe-praia', img: loira,
     alt: 'Modelo loira de óculos de armação clara e regata rosa sentada num lugar ensolarado com palmeiras',
     caption: 'óculos de armação clarinha e regata pra aguentar o calor de janeiro. esqueci o protetor, não façam isso.',
-    spots: [{ x: 54, y: 40, slug: 'oculos-gatinho-menta' }, { x: 56, y: 64, slug: 'top-croche-verao' }],
+    spots: [{ x: 38, y: 34, slug: 'oculos-gatinho-menta' }, { x: 56, y: 64, slug: 'top-croche-verao' }],
     comments: [{ who: 'brenda.sol', text: 'q luz linda' }, { who: 'nanda_axé', text: 'saudade do verão de 2003' }],
   },
   {

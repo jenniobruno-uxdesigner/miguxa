@@ -125,6 +125,7 @@
   .cat__grid .tile__body { padding: 8px 8px 10px; }
   .cat__grid .tile__name { font-size: 12.5px; }
   .cat__grid .tile__inst { display: none; }
+  .tile__price s { display: block; font-size: 12px; }
   .cat__grid .tile__add { font-size: 12px; padding-inline: 10px; }
 }
 

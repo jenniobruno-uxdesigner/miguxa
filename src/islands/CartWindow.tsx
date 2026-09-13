@@ -105,10 +105,9 @@ export default function CartWindow({ catalog }: { catalog: LiteProduct[] }) {
   return (
     <>
       <CopyDialog />
-      {mounted && (
-        <div class={`cart-scrim ${open ? 'is-open' : ''}`} onClick={() => $cartOpen.set(false)} aria-hidden="true" />
-      )}
-      <div ref={ref} class={`cart win win--hard ${open ? 'is-open' : ''}`} role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden={!mounted || !open}>
+      {mounted && open && (<>
+      <div class="cart-scrim is-open" onClick={() => $cartOpen.set(false)} aria-hidden="true" />
+      <div ref={ref} class="cart win win--hard is-open" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="win__bar">
           <span class="win__icon" dangerouslySetInnerHTML={{ __html: pixel('bag', 16) }} />
           <span class="win__title" id="cart-title">Carrinho de compras ({count} {count === 1 ? 'item' : 'itens'})</span>
@@ -199,6 +198,7 @@ export default function CartWindow({ catalog }: { catalog: LiteProduct[] }) {
           </>
         )}
       </div>
+      </>)}
     </>
   );
 }

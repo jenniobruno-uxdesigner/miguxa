@@ -201,7 +201,7 @@ const table = MEASURES[kindOf];
   .pdp__pairs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 22px; }
 
   @media (max-width: 900px) {
-    .pdp { grid-template-columns: 1fr; }
+    .pdp { grid-template-columns: minmax(0, 1fr); }
     .pdp__media { position: relative; top: 0; }
     .pdp__st1 { width: 56px; right: -6px; }
   }
