@@ -1,8 +1,10 @@
-node_modules
-dist
+!.env.example
+.DS_Store
 .astro
 .env*
-!.env.example
-qa/
 .vercel
-.DS_Store
+dist
+node_modules
+qa/
+
+.vercel
