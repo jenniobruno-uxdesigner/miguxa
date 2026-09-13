@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import Window from '../components/Window.astro';
+import Pixel from '../components/Pixel.astro';
+import Timeline from '../islands/Timeline';
+import loja from '../assets/img/s-loja-amarela.jpg';
+import arara from '../assets/img/s-arara-colorida.jpg';
+
+const years = [
+  { year: '2000', br: 'Top de alcinha, calça de cintura baixa e muito axé nas rádios: a década começa dançando.', world: 'O "bug do milênio" não derrubou nada e a moda comemorou com tecidos metalizados e brilho.', pieces: [{ slug: 'tomara-que-caia-balada', name: 'tomara que caia Balada' }] },
+  { year: '2001', br: 'A calça saint-tropez, de cós baixíssimo e boca larga, vira febre nas lojas de shopping.', world: 'Jeans com jeans chega ao tapete vermelho e vira referência de look total.', pieces: [{ slug: 'calca-saint-tropez-destroyed', name: 'saint-tropez Destroyed' }, { slug: 'conjunto-jeans-total', name: 'conjunto jeans total' }] },
+  { year: '2002', br: 'Nasce o Fotolog, e postar o look com legenda comprida vira hábito. O verão é de crochê e lenço amarrado.', world: 'Conjunto de plush com zíper vira uniforme de famosa indo ao aeroporto.', pieces: [{ slug: 'conjunto-plush-lilas', name: 'conjunto de plush Lilás' }, { slug: 'top-lenco-ipanema', name: 'top lenço Ipanema' }] },
+  { year: '2003', br: 'Tamanco plataforma e bolsa baguete debaixo do braço no passeio de sábado.', world: 'O boné trucker sai do posto de gasolina e entra nos editoriais de moda.', pieces: [{ slug: 'tamanco-plataforma-laje', name: 'tamanco plataforma Laje' }, { slug: 'bolsa-baguete-coracao', name: 'bolsa baguete Coração' }] },
+  { year: '2004', br: 'O Orkut chega, e a página de recados vira vitrine de foto, música e amizade.', world: 'Celular flip fininho e colorido vira o acessório mais cobiçado.', pieces: [{ slug: 'bone-lan-house', name: 'boné Lan House' }] },
+  { year: '2005', br: 'Franja de lado, coturno e flog atualizado: a turma emo lota as galerias do centro.', world: 'Nasce o YouTube, e videoclipe vira coisa que se assiste no computador.', pieces: [{ slug: 'coturno-fivelas-fotolog', name: 'coturno de fivelas' }, { slug: 'presilha-borboleta-strass', name: 'presilha borboleta' }] },
+  { year: '2006', br: 'Depois da aula, a conversa continua no MSN, com apelido cheio de símbolo.', world: 'Vestido por cima da legging e sapatilha no pé tomam as ruas.', pieces: [{ slug: 'cardiga-cropped-informatica', name: 'cardigã cropped' }] },
+  { year: '2007', br: 'Xadrez, tênis de lona surrado e calça baggy no rolê de skate.', world: 'Óculos gigantes e bolsas maiores ainda dominam as fotos de paparazzi.', pieces: [{ slug: 'calca-baggy-galeria', name: 'calça baggy Galeria' }, { slug: 'oculos-espelhado-sunset', name: 'óculos espelhado' }] },
+  { year: '2008', br: 'Cor forte volta: armação colorida, pulseira de miçanga e unha de esmalte neon.', world: 'Short jeans com bota vira o uniforme dos festivais de música.', pieces: [{ slug: 'pulseira-micanga-arco-iris', name: 'pulseira de miçanga' }] },
+  { year: '2009', br: 'Calça colorida, camiseta estampada e muito rosa fecham a década.', world: 'A década termina e já vira saudade: começa a nostalgia dos anos 2000.', pieces: [{ slug: 'conjunto-moletom-chiclete', name: 'conjunto moletom Chiclete' }] },
+];
+
+const faq = [
+  { q: 'A Miguxa é uma loja de verdade?', a: 'Não. A Miguxa é um projeto de portfólio: nome, produtos, preços e políticas são fictícios. Dá pra navegar, montar looks e simular a compra inteira, mas nada é cobrado nem enviado.' },
+  { q: 'Qual a diferença entre peça original e releitura?', a: 'Original 200X é uma peça da época, garimpada, higienizada e revisada. É única. Releitura é feita hoje, com a modelagem inspirada no arquivo, em pequena tiragem e com grade do PP ao GG.' },
+  { q: 'Quanto custa o frete e quanto demora?', a: 'Acima de R$ 199 o frete PAC é grátis. Abaixo disso, o valor aparece quando você digita o CEP na página do produto ou no checkout. O prazo vai de 1 a 10 dias úteis, conforme a região e a modalidade.' },
+  { q: 'Posso trocar?', a: 'A primeira troca é grátis em até 30 dias, com etiqueta. Como a peça original é única, a troca dela vira crédito na loja.' },
+  { q: 'Como escolho o tamanho de uma calça de cintura baixa?', a: 'O cós fica uns 5 cm abaixo do umbigo. Meça a cintura nessa altura e compare com a tabela abaixo. Se ficar entre dois tamanhos, escolha o maior.' },
+  { q: 'Quais as formas de pagamento?', a: 'Pix com 5% de desconto, boleto ou cartão em até 3x sem juros para compras a partir de R$ 90.' },
+  { q: 'O cupom XOXO10 vale pra tudo?', a: 'Vale 10% de desconto em toda a loja, inclusive nas peças originais. Aplica no carrinho ou no checkout.' },
+];
+---
+<Base title="sobre & ajuda" description="Quem é a Miguxa, a linha do tempo da moda nos anos 2000 no Brasil e no mundo, guia de tamanhos e perguntas frequentes.">
+  <section class="wrap ab-head">
+    <p class="kicker">✦ sobre & ajuda</p>
+    <Bubble as="h1" size="hero" text="quem é a miguxa" />
+    <p class="ab-head__sub">Uma loja (de mentirinha) pra quem guardou o CD da trilha da novela, sabe o que é scrap e acha que brilho nunca é demais.</p>
+    <Sticker name="cd" class="ab-head__cd" />
+    <Sticker name="star-pink" class="ab-head__star float" />
+  </section>
+
+  <section class="wrap ab-story" aria-labelledby="historia">
+    <div class="ab-story__pics">
+      <figure class="polaroid ab-story__p1">
+        <span class="tape" aria-hidden="true"></span>
+        <Image src={loja} alt="Corredor de loja pequena com paredes amarelas e araras de roupa coloridas" widths={[360, 560]} sizes="(max-width: 860px) 70vw, 360px" />
+        <figcaption>a lojinha dos sonhos</figcaption>
+      </figure>
+      <figure class="polaroid ab-story__p2">
+        <span class="tape tape--lilac" aria-hidden="true"></span>
+        <Image src={arara} alt="Arara cheia de roupas em cores vibrantes" widths={[300, 460]} sizes="(max-width: 860px) 50vw, 280px" />
+        <figcaption>arara do garimpo</figcaption>
+      </figure>
+    </div>
+    <div class="ab-story__text">
+      <h2 id="historia" class="ab-h2">a história (inventada, mas com carinho)</h2>
+      <p>A Miguxa começou como um brechó de garagem de duas amigas que não conseguiam jogar fora nenhuma saint-tropez. Os vizinhos pediram, os amigos dos vizinhos também, e as araras viraram loja.</p>
+      <p>Hoje metade das peças vem de garimpo e a outra metade a gente refaz com a modelagem da época. O resto é o que a internet de 2003 ensinou: fonte gigante, recado fofo e brilho em tudo.</p>
+      <Window title="nossas regras.txt" icon="mail" tone="butter" class="ab-rules">
+        <ol>
+          <li><b>brilho não tem idade.</b> Tem do PP ao GG e de 15 a 50 anos.</li>
+          <li><b>garimpo com critério.</b> Toda peça original é higienizada e revisada antes de ir pro site.</li>
+          <li><b>informação clara.</b> Preço, medida e frete sempre visíveis, sem letra miúda.</li>
+        </ol>
+      </Window>
+    </div>
+  </section>
+
+  <section class="wrap ab-sec" aria-labelledby="linha">
+    <div class="ab-sec__head">
+      <Bubble id="linha" text="linha do tempo 2000–2009" tone="lilac" />
+      <p>O que se usava aqui e lá fora, ano a ano. Use as setas do teclado pra passear pelos anos.</p>
+    </div>
+    <Window title="C:\Arquivo\anos2000" icon="folder" tone="lilac" hard bodyClass="ab-tl">
+      <Timeline client:visible years={years} />
+    </Window>
+  </section>
+
+  <section class="wrap ab-sec ab-sizes" id="tamanhos" aria-labelledby="tam-title">
+    <div class="ab-sec__head">
+      <Bubble id="tam-title" text="guia de tamanhos" tone="baby" />
+      <p>Medidas do corpo em centímetros. Na dúvida entre dois tamanhos, vá no maior.</p>
+    </div>
+    <div class="ab-sizes__grid">
+      <Window title="como medir" icon="smile" tone="mint">
+        <ol class="ab-how">
+          <li><Pixel name="shirt" size={28} /><p><b>busto:</b> fita na parte mais cheia, sem apertar.</p></li>
+          <li><Pixel name="jeans" size={28} /><p><b>cintura baixa:</b> fita uns 5 cm abaixo do umbigo, onde o cós vai ficar.</p></li>
+          <li><Pixel name="boot" size={28} /><p><b>pés:</b> pisa num papel, marca o dedão e o calcanhar e mede.</p></li>
+        </ol>
+      </Window>
+      <Window title="roupas.xls" icon="folder" tone="pink" bodyClass="ab-table">
+        <div class="scroll-x">
+          <table>
+            <caption>blusas, conjuntos e casacos</caption>
+            <thead><tr><th scope="col">tam.</th><th scope="col">busto</th><th scope="col">cintura</th><th scope="col">quadril</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PP</th><td>78–82</td><td>60–64</td><td>86–90</td></tr>
+              <tr><th scope="row">P</th><td>83–87</td><td>65–69</td><td>91–95</td></tr>
+              <tr><th scope="row">M</th><td>88–92</td><td>70–74</td><td>96–100</td></tr>
+              <tr><th scope="row">G</th><td>93–98</td><td>75–80</td><td>101–106</td></tr>
+              <tr><th scope="row">GG</th><td>99–105</td><td>81–87</td><td>107–113</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Window>
+      <Window title="jeans_e_pes.xls" icon="folder" tone="baby" bodyClass="ab-table">
+        <div class="scroll-x">
+          <table>
+            <caption>calças (cintura baixa)</caption>
+            <thead><tr><th scope="col">tam.</th><th scope="col">cintura</th><th scope="col">quadril</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">34</th><td>64</td><td>88</td></tr>
+              <tr><th scope="row">36</th><td>68</td><td>92</td></tr>
+              <tr><th scope="row">38</th><td>72</td><td>96</td></tr>
+              <tr><th scope="row">40</th><td>76</td><td>100</td></tr>
+              <tr><th scope="row">42</th><td>80</td><td>104</td></tr>
+              <tr><th scope="row">44</th><td>84</td><td>108</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>calçados (palmilha)</caption>
+            <thead><tr><th scope="col">34</th><th scope="col">35</th><th scope="col">36</th><th scope="col">37</th><th scope="col">38</th><th scope="col">39</th></tr></thead>
+            <tbody><tr><td>22,5</td><td>23,2</td><td>23,9</td><td>24,6</td><td>25,3</td><td>26,0</td></tr></tbody>
+          </table>
+        </div>
+      </Window>
+    </div>
+  </section>
+
+  <section class="wrap ab-sec ab-faq" id="faq" aria-labelledby="faq-title">
+    <div class="ab-sec__head">
+      <Bubble id="faq-title" text="perguntas frequentes" tone="pink" />
+      <p>Ficou alguma dúvida? <a class="link" href="/contato">chama no MSN da loja</a>.</p>
+    </div>
+    <div class="faq">
+      {faq.map((f, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary><span class="faq__icon" aria-hidden="true">?</span><span>{f.q}</span><span class="faq__chev" aria-hidden="true">▾</span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <div class="ab-cta">
+      <p>bora?</p>
+      <a class="btn" href="/loja">ver a loja toda →</a>
+      <a class="btn btn--lilac" href="/provador">montar um look</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ab-head { position: relative; padding-block: 34px 20px; display: grid; gap: 12px; justify-items: start; }
+  .ab-head__sub { max-width: 56ch; font-size: 16px; }
+  .ab-head__cd { width: 130px; right: 6%; top: 20px; animation: spin 16s linear infinite; }
+  .ab-head__star { width: 60px; right: 18%; top: 120px; }
+  .ab-story { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 40px; }
+  .ab-story__pics { position: relative; min-height: 500px; }
+  .ab-story__p1 { position: absolute; width: 62%; left: 2%; top: 0; rotate: -3deg; }
+  .ab-story__p1 :global(img) { aspect-ratio: 3 / 4; }
+  .ab-story__p2 { position: absolute; width: 50%; right: 0; bottom: 0; rotate: 4deg; }
+  .ab-story__p2 :global(img) { aspect-ratio: 1; }
+  .ab-story__text { display: grid; gap: 14px; }
+  .ab-h2 { font: 400 clamp(26px, 3vw, 38px)/1.05 var(--font-display); }
+  .ab-story__text > p { max-width: 58ch; }
+  .ab-rules { margin-top: 8px; rotate: .6deg; }
+  .ab-rules ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+  .ab-sec { margin-top: 96px; }
+  .ab-sec__head { display: grid; gap: 6px; margin-bottom: 22px; }
+  .ab-sec__head p { color: var(--color-ink-soft); max-width: 60ch; }
+  :global(.ab-tl) { padding: 0; }
+  .ab-sizes { scroll-margin-top: 20px; }
+  .ab-sizes__grid { display: grid; grid-template-columns: .8fr 1fr 1fr; gap: 18px; align-items: start; }
+  .ab-how { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .ab-how li { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; }
+  :global(.ab-table) table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-bottom: 12px; }
+  :global(.ab-table) caption { text-align: left; font: 700 12px var(--font-system); color: var(--color-lilac-deep); padding-bottom: 6px; }
+  :global(.ab-table) th, :global(.ab-table) td { border: 1px solid var(--color-grid); padding: 5px 10px; text-align: left; }
+  :global(.ab-table) thead th { background: var(--color-lilac-pale); font-family: var(--font-system); }
+  .faq { display: grid; gap: 10px; max-width: 860px; }
+  .faq__item { background: #fff; border: 1.5px solid var(--color-ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--color-lilac); overflow: hidden; }
+  .faq__item summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; font-weight: 700; font-size: 15px; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:hover { background: var(--color-pink-pale); }
+  .faq__item[open] summary { background: linear-gradient(180deg, #ffe7f5, #ffd0ea); border-bottom: 1.5px solid var(--color-ink); }
+  .faq__icon { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--color-ink); background: var(--color-butter); font: 400 16px var(--font-display); }
+  .faq__chev { margin-left: auto; transition: rotate var(--dur-base) var(--ease-pop); }
+  .faq__item[open] .faq__chev { rotate: 180deg; }
+  .faq__item p { padding: 12px 14px 14px 54px; font-size: 14.5px; max-width: 70ch; }
+  .ab-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; }
+  .ab-cta p { font: 400 34px var(--font-display); margin-right: 8px; }
+  @media (max-width: 1024px) { .ab-sizes__grid { grid-template-columns: 1fr 1fr; } .ab-sizes__grid > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 860px) {
+    .ab-story { grid-template-columns: 1fr; }
+    .ab-story__pics { min-height: 0; aspect-ratio: 1 / .95; }
+    .ab-head__cd { width: 80px; right: 0; }
+    .ab-head__star { display: none; }
+  }
+  @media (max-width: 640px) { .ab-sizes__grid { grid-template-columns: 1fr; } .faq__item p { padding-left: 14px; } }
+</style>

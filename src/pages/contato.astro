@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import Window from '../components/Window.astro';
+import ContactMsn from '../islands/ContactMsn';
+---
+<Base title="contato" description="Fala com a Miguxa pelo MSN da loja: dúvidas de tamanho, pedidos, trocas e parcerias.">
+  <section class="wrap ct-head">
+    <p class="kicker">✦ add a gente no msn</p>
+    <Bubble as="h1" size="hero" text="chama no msn" tone="baby" />
+    <p>Escolhe o contato certo, escreve com emoticon se quiser e aperta enviar. Resposta em até 1 dia útil (numa loja de verdade, claro).</p>
+    <Sticker name="envelope" class="ct-head__env float" style="--r:-8deg" />
+    <Sticker name="heart" class="ct-head__heart" />
+  </section>
+  <div class="wrap ct-layout">
+    <ContactMsn client:load />
+    <aside class="ct-side">
+      <Window title="antes de escrever.txt" icon="smile" tone="butter">
+        <p class="ct-side__t">talvez já tenha resposta:</p>
+        <ul>
+          <li><a class="link" href="/sobre#tamanhos">qual meu tamanho?</a></li>
+          <li><a class="link" href="/sobre#faq">quanto custa o frete?</a></li>
+          <li><a class="link" href="/sobre#faq">como faço uma troca?</a></li>
+          <li><a class="link" href="/sobre#faq">a loja é de verdade?</a></li>
+        </ul>
+      </Window>
+      <div class="note ct-side__note">
+        <span class="tape" aria-hidden="true"></span>
+        <p><b>horário do MSN:</b><br />seg a sex, 9h às 18h<br />sáb, 10h às 14h<br /><small>(fictício, igual a loja)</small></p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .ct-head { position: relative; padding-block: 34px 26px; display: grid; gap: 12px; justify-items: start; }
+  .ct-head > p:last-of-type { max-width: 58ch; }
+  .ct-head__env { width: 100px; right: 10%; top: 34px; }
+  .ct-head__heart { width: 54px; right: 5%; top: 120px; rotate: 16deg; }
+  .ct-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+  .ct-side { display: grid; gap: 22px; }
+  .ct-side__t { font-weight: 700; margin-bottom: 6px; }
+  .ct-side ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+  .ct-side__note { rotate: 2deg; margin: 8px 10px; }
+  @media (max-width: 960px) { .ct-layout { grid-template-columns: 1fr; } .ct-side { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .ct-side { grid-template-columns: 1fr; } .ct-head__heart { display: none; } .ct-head__env { width: 64px; right: 2%; } }
+</style>

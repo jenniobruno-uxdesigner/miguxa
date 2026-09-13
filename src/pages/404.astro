@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import Sticker from '../components/Sticker.astro';
+import Pixel from '../components/Pixel.astro';
+---
+<Base title="página não encontrada">
+  <section class="wrap e404">
+    <Sticker name="butterfly" class="e404__bf float" />
+    <Window title="Não é possível exibir a página – Miguxa Explorer" icon="monitor" tone="baby" hard as="section" bodyClass="e404__body">
+      <div class="e404__head">
+        <Pixel name="smile" size={48} />
+        <div>
+          <h1>A página não pode ser exibida</h1>
+          <p>A página que você está procurando pode ter sido removida, ter mudado de nome ou nunca ter existido (tipo aquele fotolog que você jura que apagou).</p>
+        </div>
+      </div>
+      <hr />
+      <p><b>Tente o seguinte:</b></p>
+      <ul>
+        <li>Clique no botão <a class="link" href="/">início</a> pra voltar pra área de trabalho.</li>
+        <li>Procure a peça direto na <a class="link" href="/loja">loja</a>.</li>
+        <li>Monte um look no <a class="link" href="/provador">provador</a> enquanto a gente conserta a internet.</li>
+      </ul>
+      <form action="/loja" method="get" role="search" class="e404__search">
+        <label for="busca-404" class="label">ou busca aqui:</label>
+        <div><input id="busca-404" name="q" type="search" class="input" placeholder="ex.: baby look" /><button class="xbtn xbtn--primary" type="submit">buscar</button></div>
+      </form>
+      <p class="e404__tech">HTTP 404 · Arquivo não encontrado<br />Miguxa Explorer 6.0</p>
+    </Window>
+  </section>
+</Base>
+
+<style>
+  .e404 { position: relative; max-width: 760px; padding-top: 50px; }
+  .e404__bf { width: 100px; right: -30px; top: 16px; rotate: 16deg; }
+  :global(.e404__body) { padding: 22px 26px 26px; display: grid; gap: 12px; font-family: var(--font-system); font-size: 14px; }
+  .e404__head { display: flex; gap: 16px; align-items: flex-start; }
+  .e404__head h1 { font: 700 22px var(--font-system); margin-bottom: 8px; }
+  .e404 hr { border: 0; border-top: 1.5px solid var(--color-grid); margin: 4px 0; }
+  .e404 ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .e404__search div { display: flex; gap: 6px; max-width: 420px; margin-top: 4px; }
+  .e404__tech { color: var(--color-ink-soft); font-size: 12px; margin-top: 8px; }
+</style>

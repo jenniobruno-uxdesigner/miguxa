@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Window from '../components/Window.astro';
+import { credits } from '../data/credits';
+
+const byAuthor = [...new Set(credits.map((c) => c.author))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+---
+<Base title="créditos" description="Créditos das fotografias usadas no projeto Miguxa.">
+  <section class="wrap cr">
+    <p class="kicker">✦ obrigada, fotógrafas e fotógrafos</p>
+    <Bubble as="h1" size="h2" text="créditos das fotos" tone="chrome" />
+    <p class="cr__intro">Todas as fotos são do <a class="link" href="https://unsplash.com" rel="noopener noreferrer" target="_blank">Unsplash</a>, sob a licença gratuita do site. As pessoas nas fotos não têm relação com a Miguxa, que é uma loja fictícia. Ilustrações, ícones, boneca do provador e músicas foram feitos em código para o projeto.</p>
+    <Window title={`fotos.txt · ${credits.length} arquivos de ${byAuthor.length} autores`} icon="camera" tone="baby" bodyClass="cr__body">
+      <div class="scroll-x">
+        <table class="cr__table">
+          <thead><tr><th scope="col">arquivo</th><th scope="col">foto de</th><th scope="col">link</th></tr></thead>
+          <tbody>
+            {credits.map((c) => (
+              <tr>
+                <td><code>{c.file}</code></td>
+                <td>{c.author}</td>
+                <td><a class="link" href={c.url} rel="noopener noreferrer" target="_blank">ver no Unsplash<span class="sr-only"> (abre em nova aba)</span></a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Window>
+  </section>
+</Base>
+
+<style>
+  .cr { display: grid; gap: 14px; justify-items: start; padding-top: 34px; }
+  .cr__intro { max-width: 70ch; margin-bottom: 10px; }
+  .cr :global(.win) { width: 100%; }
+  :global(.cr__body) { padding: 0; }
+  .cr__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; }
+  .cr__table th { text-align: left; padding: 8px 12px; font: 700 12px var(--font-system); background: linear-gradient(180deg, #fff, #ece4f5); border-bottom: 1.5px solid var(--color-line); }
+  .cr__table td { padding: 6px 12px; border-bottom: 1px solid var(--color-grid); }
+  .cr__table tr:hover td { background: var(--color-baby-pale); }
+  .cr__table code { font-size: 12.5px; }
+</style>

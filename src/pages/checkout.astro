@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import Checkout from '../islands/Checkout';
+import { liteCatalog } from '../lib/catalog';
+
+const catalog = await liteCatalog();
+---
+<Base title="finalizar compra" description="Checkout simulado da Miguxa.">
+  <section class="wrap co-head">
+    <p class="kicker">✦ 3 etapas, sem pegadinha</p>
+    <Bubble as="h1" size="h2" text="finalizar compra" tone="lilac" />
+    <Sticker name="phone" class="co-head__phone" />
+  </section>
+  <div class="wrap">
+    <Checkout client:load catalog={catalog} />
+  </div>
+</Base>
+
+<style>
+  .co-head { position: relative; padding-block: 30px 22px; display: grid; gap: 10px; justify-items: start; }
+  .co-head__phone { width: 64px; right: 6%; top: 14px; rotate: 12deg; }
+</style>

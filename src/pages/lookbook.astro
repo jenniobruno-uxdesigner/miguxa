@@ -1,0 +1,92 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Bubble from '../components/Bubble.astro';
+import Sticker from '../components/Sticker.astro';
+import Window from '../components/Window.astro';
+import Pixel from '../components/Pixel.astro';
+import Lookbook from '../islands/Lookbook';
+import { looks } from '../data/looks';
+import { vibes } from '../data/products';
+import { liteCatalog } from '../lib/catalog';
+import avatar from '../assets/img/c-celular-mao.jpg';
+
+const catalog = await liteCatalog();
+const posts = await Promise.all(
+  looks.map(async ({ img, ...l }) => {
+    const [a, b] = await Promise.all([
+      getImage({ src: img, width: 600, height: 750, fit: 'cover', format: 'webp', quality: 74 }),
+      getImage({ src: img, width: 1000, height: 1250, fit: 'cover', format: 'webp', quality: 70 }),
+    ]);
+    return { ...l, src: a.src, srcset: `${a.src} 600w, ${b.src} 1000w` };
+  }),
+);
+---
+<Base title="lookbook" description="O fotolog da Miguxa: looks anos 2000 com as peças da loja marcadas na foto. Verão na Laje 2026.">
+  <section class="wrap lb-head">
+    <div class="lb-head__copy">
+      <p class="kicker">✦ coleção verão na laje 2026</p>
+      <Bubble as="h1" size="hero" text="o flog da miguxa" tone="baby" />
+      <p>Um post por look, do jeitinho que a gente fazia em 2004: foto, legenda comprida e recado dos amigos. Clica nos números em cima da foto pra ver as peças.</p>
+    </div>
+    <Sticker name="phone" class="lb-head__phone" />
+    <Sticker name="lips" class="lb-head__lips" />
+  </section>
+
+  <div class="wrap lb-layout">
+    <aside class="lb-side">
+      <Window title="perfil" icon="smile" tone="pink" hard bodyClass="lb-prof">
+        <figure class="polaroid lb-prof__pic">
+          <span class="tape" aria-hidden="true"></span>
+          <Image src={avatar} alt="Mão segurando um celular antigo roxo diante de uma cortina rosa" width={320} height={320} />
+          <figcaption>eu, meu celular e meu flog</figcaption>
+        </figure>
+        <p class="lb-prof__name">miguxa_oficial</p>
+        <p class="lb-prof__bio">loja de roupa anos 2000 ✦ garimpo + releitura ✦ drop toda sexta ✦ não me add se for chato :P</p>
+        <dl class="lb-prof__stats">
+          <div><dt>posts</dt><dd>{looks.length}</dd></div>
+          <div><dt>tribos</dt><dd>{vibes.length}</dd></div>
+          <div><dt>humor</dt><dd>♥ brilhando</dd></div>
+        </dl>
+      </Window>
+      <Window title="links amigos" icon="heart" tone="lilac" bodyClass="lb-friends">
+        <ul>
+          <li><a href="/loja"><Pixel name="star" size={16} /> a loja toda</a></li>
+          <li><a href="/provador"><Pixel name="dress" size={16} /> provador</a></li>
+          <li><a href="/loja?tipo=original"><Pixel name="disc" size={16} /> peças originais</a></li>
+          <li><a href="/sobre"><Pixel name="heart" size={16} /> quem é a miguxa</a></li>
+        </ul>
+      </Window>
+    </aside>
+    <div class="lb-main">
+      <Lookbook client:load posts={posts} catalog={catalog} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lb-head { position: relative; padding-block: 34px 30px; }
+  .lb-head__copy { display: grid; gap: 12px; justify-items: start; }
+  .lb-head__copy > p:last-child { max-width: 58ch; }
+  .lb-head__phone { width: 86px; right: 9%; top: 20px; rotate: 14deg; }
+  .lb-head__lips { width: 80px; right: 20%; top: 110px; rotate: -12deg; }
+  .lb-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 26px; align-items: start; }
+  .lb-side { position: sticky; top: 16px; display: grid; gap: 18px; }
+  :global(.lb-prof) { padding: 16px 14px; display: grid; gap: 10px; }
+  .lb-prof__pic { rotate: -3deg; margin: 6px 8px 8px; }
+  .lb-prof__pic :global(img) { aspect-ratio: 1; }
+  .lb-prof__name { font: 400 24px var(--font-display); }
+  .lb-prof__bio { font-size: 13px; }
+  .lb-prof__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0; text-align: center; }
+  .lb-prof__stats div { background: var(--color-pink-pale); border: 1.2px solid var(--color-ink); border-radius: 6px; padding: 4px 2px; }
+  .lb-prof__stats dt { font: 700 10.5px var(--font-system); color: var(--color-ink-soft); }
+  .lb-prof__stats dd { margin: 0; font-weight: 700; font-size: 13px; }
+  :global(.lb-friends) ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  :global(.lb-friends) a { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 5px; text-decoration: none; font-size: 13.5px; }
+  :global(.lb-friends) a:hover { background: var(--color-lilac-pale); }
+  @media (max-width: 960px) {
+    .lb-layout { grid-template-columns: 1fr; }
+    .lb-side { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) { .lb-side { grid-template-columns: 1fr; } .lb-head__lips { display: none; } .lb-head__phone { width: 56px; right: 2%; } }
+</style>
