@@ -136,8 +136,8 @@
 .copy__anim { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; height: 44px; }
 .copy__anim > span { display: grid; }
 .copy__paper { position: absolute; left: 50px; top: 10px; }
-.copy__anim.copy .copy__paper { animation: paper-fly .45s ease-in-out infinite; }
-.copy__anim.done .copy__paper { opacity: 0; }
+.copy__anim.is-copy .copy__paper { animation: paper-fly .45s ease-in-out infinite; }
+.copy__anim.is-done .copy__paper { opacity: 0; }
 @keyframes paper-fly { 0% { transform: translate(0, 4px) rotate(-10deg); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(110px, -12px) rotate(8deg); } 80% { opacity: 1; } 100% { transform: translate(220px, 4px) rotate(20deg); opacity: 0; } }
 .copy__txt { font-size: 13px; line-height: 1.45; }
 .copy__actions { display: flex; gap: 8px; justify-content: flex-end; }

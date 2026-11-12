@@ -1132,4 +1132,18 @@ PATTERNS.unshift(
 );
 PATTERNS.unshift([/^✦ (\d+) peças · (\d+) originais de época$/, (m) => `✦ ${m[1]} pieces · ${m[2]} vintage originals`]);
 
+// textos montados com variáveis num nó só (template string no JSX)
+PATTERNS.unshift(
+  [/^(\d+) peças foram$/, (m) => `${m[1]} pieces went`],
+  [/^(.+) foi$/, (m, t) => `${t(m[1])} went`],
+  [/^por miguxa ·$/, () => 'by miguxa ·'],
+  [/^objetos?$/, (m) => (m[0] === 'objeto' ? 'object' : 'objects')],
+  // lista de tribos na vista "detalhes" da loja: só traduz se todas forem conhecidas
+  [/^[^,]+(, [^,]+)+$/, (m) => {
+    const parts = m[0].split(', ');
+    const out = parts.map((v) => EN[v]);
+    return out.every(Boolean) ? out.join(', ') : '';
+  }],
+);
+
 export type { Tr };

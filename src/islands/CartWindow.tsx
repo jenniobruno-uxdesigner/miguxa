@@ -43,7 +43,7 @@ function CopyDialog() {
         <span class="win__ctrls"><button type="button" class="win__btn win__btn--close" aria-label="fechar aviso" onClick={() => setPhase('idle')}>{X}</button></span>
       </div>
       <div class="copy__body">
-        <div class={`copy__anim ${phase}`} aria-hidden="true">
+        <div class={`copy__anim is-${phase}`} aria-hidden="true">
           <span dangerouslySetInnerHTML={{ __html: pixel('folder', 34) }} />
           <span class="copy__paper" dangerouslySetInnerHTML={{ __html: pixel('shirt', 20) }} />
           <span dangerouslySetInnerHTML={{ __html: pixel('bag', 34) }} />
