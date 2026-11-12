@@ -11,7 +11,9 @@ function bindWindows(root: ParentNode = document) {
       if (!win) return;
       const shaded = win.classList.toggle('is-shaded');
       btn.setAttribute('aria-expanded', String(!shaded));
-      btn.setAttribute('aria-label', btn.getAttribute('aria-label')!.replace(shaded ? 'minimizar' : 'restaurar', shaded ? 'restaurar' : 'minimizar'));
+      btn.setAttribute('aria-label', btn.getAttribute('aria-label')!
+        .replace(shaded ? 'minimizar' : 'restaurar', shaded ? 'restaurar' : 'minimizar')
+        .replace(shaded ? 'minimize' : 'restore', shaded ? 'restore' : 'minimize'));
     });
   });
   root.querySelectorAll<HTMLElement>('[data-win-close]:not([data-bound])').forEach((btn) => {

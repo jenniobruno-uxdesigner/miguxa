@@ -41,4 +41,5 @@ Full documentation: https://docs.astro.build
 
 ## Decisões registradas
 - 2026-09-13: `scopedStyleStrategy: 'class'` para que classes passadas a componentes filhos (stickers, janelas) recebam o escopo do pai.
+- 2026-11-11: botão PT/EN no cabeçalho. O site continua escrito em PT; em EN, `src/scripts/i18n.ts` troca textos e atributos no DOM usando `src/i18n/en.ts` (dicionário + padrões com regex). **Texto novo em PT precisa de entrada em `en.ts`**, senão aparece em português no modo EN. Preferência salva em `localStorage` (`miguxa:lang`).
 - 2026-09-13: carrinho só renderiza depois de montar no navegador (evita divergência de hidratação com o localStorage).

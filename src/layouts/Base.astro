@@ -41,8 +41,14 @@ const catalog = await liteCatalog();
         const r = document.documentElement;
         r.dataset.motion = localStorage.getItem('miguxa:motion') === 'off' ? 'off' : 'on';
         r.dataset.sparkles = localStorage.getItem('miguxa:sparkles') === 'off' ? 'off' : 'on';
+        if (localStorage.getItem('miguxa:lang') === 'en') {
+          r.dataset.lang = 'en';
+          r.lang = 'en';
+          setTimeout(function () { r.classList.add('i18n-ready'); }, 1500);
+        }
       } catch (e) {}
     </script>
+    <style is:inline>html[data-lang="en"]:not(.i18n-ready) body { visibility: hidden; }</style>
     <ClientRouter />
   </head>
   <body class={bodyClass}>
@@ -59,6 +65,7 @@ const catalog = await liteCatalog();
     <BootScreen client:load transition:persist="boot" />
 
     <script>
+      import '../scripts/i18n.ts';
       import '../scripts/desktop.ts';
     </script>
   </body>
